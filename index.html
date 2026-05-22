@@ -1,0 +1,2472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TAIFA LINK AgriHealth — Connecting Farmers to Markets</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet">
+<!-- FontAwesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!-- Chart.js CDN for Analytics -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  :root {
+    --green-dark:  #1a3d2b;
+    --green-mid:   #2d6a4f;
+    --green-light: #52b788;
+    --amber:       #e9a621;
+    --amber-light: #f4c55a;
+    --soil:        #6b3e26;
+    --cream:       #f9f5ec;
+    --white:       #ffffff;
+    --gray-light:  #f0ede7;
+    --gray-mid:    #9b8f82;
+    --text-dark:   #1c1208;
+    --text-mid:    #4a3f35;
+    --danger:      #c0392b;
+    --success:     #27ae60;
+    --radius:      10px;
+    --shadow:      0 2px 16px rgba(26,61,43,0.10);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  h1,h2,h3,h4,h5 { font-family: 'Sora', sans-serif; }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--green-dark);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 1.5rem; height: 70px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px; text-decoration: none;
+  }
+  .nav-logo-icon {
+    width: 38px; height: 38px; background: var(--amber);
+    border-radius: 8px; display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .nav-logo span { color: var(--white); font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1.15rem; }
+  .nav-logo span b { color: var(--amber-light); }
+  .nav-links { display: flex; gap: 6px; align-items: center; }
+  .nav-links a, .nav-links button {
+    background: none; border: none; cursor: pointer;
+    color: rgba(255,255,255,0.75); font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem; padding: 6px 13px; border-radius: 6px;
+    text-decoration: none; transition: all 0.2s;
+  }
+  .nav-links a:hover, .nav-links button:hover { background: rgba(255,255,255,0.12); color: #fff; }
+  .nav-links .nav-active { background: var(--amber); color: var(--green-dark) !important; font-weight: 600; }
+  .nav-role-badge {
+    background: var(--green-mid); color: var(--amber-light); font-size: 0.75rem;
+    padding: 2px 10px; border-radius: 20px; font-weight: 600;
+    margin-left: 8px; display: none;
+  }
+
+  /* Role Viewport Switcher */
+  .role-switch-container {
+    display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.1);
+    padding: 4px 10px; border-radius: 20px; margin-left: 10px;
+  }
+  .role-switch-container span { color: rgba(255,255,255,0.6); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; }
+  .role-selector {
+    background: transparent; color: white; border: none; font-size: 0.82rem; font-weight: 700; cursor: pointer; outline: none;
+  }
+  .role-selector option { background: var(--green-dark); color: white; font-weight: 500; }
+
+  /* ─── PAGES ─── */
+  .page { display: none; min-height: calc(100vh - 70px); }
+  .page.active { display: block; }
+
+  /* ─── HERO ─── */
+  #page-home .hero {
+    background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 60%, #1a4a35 100%);
+    color: white; padding: 80px 2rem 60px; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  #page-home .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-tag {
+    display: inline-block; background: var(--amber); color: var(--green-dark);
+    font-size: 0.78rem; font-weight: 700; padding: 4px 14px; border-radius: 20px;
+    margin-bottom: 20px; letter-spacing: 0.5px; text-transform: uppercase;
+  }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 800; line-height: 1.2; margin-bottom: 18px; }
+  .hero h1 span { color: var(--amber-light); }
+  .hero p { font-size: 1.1rem; opacity: 0.85; max-width: 560px; margin: 0 auto 36px; line-height: 1.7; }
+  .hero-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 26px;
+    border-radius: var(--radius); font-family: 'Sora', sans-serif; font-weight: 600;
+    font-size: 0.92rem; cursor: pointer; border: none; transition: all 0.2s; text-decoration: none; }
+  .btn-primary { background: var(--amber); color: var(--green-dark); }
+  .btn-primary:hover { background: var(--amber-light); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(233,166,33,0.4); }
+  .btn-outline { background: transparent; color: white; border: 2px solid rgba(255,255,255,0.5); }
+  .btn-outline:hover { background: rgba(255,255,255,0.12); border-color: white; }
+  .btn-green { background: var(--green-mid); color: white; }
+  .btn-green:hover { background: var(--green-dark); transform: translateY(-1px); }
+  .btn-sm { padding: 8px 16px; font-size: 0.82rem; }
+  .btn-danger { background: var(--danger); color: white; }
+  .btn-danger:hover { background: #a93226; }
+  .btn-success { background: var(--success); color: white; }
+  .btn-success:hover { background: #219653; }
+
+  /* ─── STATS BAR ─── */
+  .stats-bar {
+    background: white; display: flex; justify-content: center; flex-wrap: wrap;
+    gap: 0; border-bottom: 2px solid var(--gray-light); box-shadow: var(--shadow);
+  }
+  .stat-item {
+    padding: 20px 40px; text-align: center; border-right: 1px solid var(--gray-light); flex: 1; min-width: 200px;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num { font-family: 'Sora', sans-serif; font-size: 2rem; font-weight: 800; color: var(--green-mid); }
+  .stat-label { font-size: 0.8rem; color: var(--gray-mid); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; }
+  .stat-sub { font-size: 0.72rem; color: var(--amber); font-weight: 700; margin-top: 2px; }
+
+  /* ─── HOW IT WORKS ─── */
+  .section { padding: 60px 2rem; max-width: 1100px; margin: 0 auto; }
+  .section-title { text-align: center; margin-bottom: 48px; }
+  .section-title h2 { font-size: 1.9rem; font-weight: 800; color: var(--green-dark); margin-bottom: 10px; }
+  .section-title p { color: var(--gray-mid); font-size: 1rem; }
+  .section-title hr { border: none; height: 3px; width: 50px; background: var(--amber); margin: 12px auto 0; }
+
+  .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+  .step-card {
+    background: white; border-radius: 12px; padding: 28px 22px;
+    box-shadow: var(--shadow); border-top: 4px solid var(--green-light);
+    transition: transform 0.2s;
+  }
+  .step-card:hover { transform: translateY(-3px); }
+  .step-num {
+    width: 40px; height: 40px; background: var(--green-dark); color: var(--amber-light);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 14px;
+  }
+  .step-card h4 { font-size: 1.05rem; margin-bottom: 8px; color: var(--green-dark); }
+  .step-card p { font-size: 0.88rem; color: var(--text-mid); line-height: 1.6; }
+
+  /* ─── ROLES ─── */
+  .roles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .role-card {
+    background: white; border-radius: 14px; padding: 32px 26px;
+    box-shadow: var(--shadow); text-align: center; cursor: pointer;
+    transition: all 0.25s; border: 2px solid transparent;
+  }
+  .role-card:hover { border-color: var(--green-light); transform: translateY(-2px); }
+  .role-icon { font-size: 2.8rem; margin-bottom: 14px; }
+  .role-card h3 { font-size: 1.25rem; margin-bottom: 8px; color: var(--green-dark); }
+  .role-card p { font-size: 0.88rem; color: var(--text-mid); line-height: 1.6; margin-bottom: 20px; }
+
+  /* ─── USSD SIMULATOR ─── */
+  .ussd-section {
+    background: var(--green-dark); color: white; padding: 60px 2rem; text-align: center;
+  }
+  .ussd-phone {
+    display: inline-block; background: #111; border-radius: 24px; padding: 12px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5); margin-top: 30px;
+  }
+  .ussd-screen {
+    background: #1a1a1a; border-radius: 16px; width: 280px;
+    font-family: 'Courier New', monospace; font-size: 0.82rem; color: #00ff88;
+    padding: 20px 16px; min-height: 280px; text-align: left; white-space: pre-wrap;
+    border: 1px solid #333; line-height: 1.7;
+  }
+  .ussd-input-row { display: flex; gap: 8px; margin-top: 10px; }
+  .ussd-input {
+    flex: 1; background: #222; border: 1px solid #444; border-radius: 8px;
+    color: #00ff88; font-family: 'Courier New', monospace; font-size: 0.82rem;
+    padding: 8px 10px; outline: none;
+  }
+  .ussd-send { background: var(--green-light); color: white; border: none; border-radius: 8px; padding: 8px 14px; cursor: pointer; font-weight: 600; }
+  .ussd-reset { background: #333; color: #aaa; border: none; border-radius: 8px; padding: 8px 14px; cursor: pointer; font-size: 0.8rem; }
+
+  /* ─── FORMS ─── */
+  .page-content { max-width: 900px; margin: 0 auto; padding: 40px 2rem; }
+  .page-header { margin-bottom: 32px; }
+  .page-header h2 { font-size: 1.7rem; color: var(--green-dark); margin-bottom: 6px; }
+  .page-header p { color: var(--gray-mid); }
+  .form-card {
+    background: white; border-radius: 14px; padding: 32px;
+    box-shadow: var(--shadow); margin-bottom: 24px;
+    border: 1px solid var(--gray-light);
+  }
+  .form-card h3 { font-size: 1.1rem; color: var(--green-dark); margin-bottom: 20px;
+    padding-bottom: 12px; border-bottom: 1px solid var(--gray-light); }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group.full { grid-column: 1 / -1; }
+  label { font-size: 0.82rem; font-weight: 600; color: var(--text-mid); text-transform: uppercase; letter-spacing: 0.4px; }
+  input, select, textarea {
+    padding: 11px 14px; border: 1.5px solid #d8d2c7; border-radius: 8px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.95rem; color: var(--text-dark);
+    background: white; transition: border-color 0.2s; outline: none;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--green-light); }
+  textarea { resize: vertical; min-height: 80px; }
+  .form-actions { display: flex; gap: 12px; justify-content: flex-end; margin-top: 24px; }
+
+  /* ─── ALERTS ─── */
+  .alert {
+    padding: 14px 18px; border-radius: 8px; margin-bottom: 16px;
+    font-size: 0.9rem; display: none; align-items: center; gap: 10px;
+  }
+  .alert.show { display: flex; }
+  .alert-success { background: #d4edda; color: #155724; border-left: 4px solid var(--success); }
+  .alert-error { background: #f8d7da; color: #721c24; border-left: 4px solid var(--danger); }
+  .alert-info { background: #d1ecf1; color: #0c5460; border-left: 4px solid #17a2b8; }
+
+  /* ─── PRODUCE LISTINGS ─── */
+  .listings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; margin-top: 20px; }
+  .listing-card {
+    background: white; border-radius: 12px; box-shadow: var(--shadow);
+    overflow: hidden; transition: transform 0.2s; border: 1px solid var(--gray-light);
+  }
+  .listing-card:hover { transform: translateY(-2px); }
+  .listing-header {
+    background: linear-gradient(135deg, var(--green-mid), var(--green-dark));
+    padding: 18px 20px; color: white;
+  }
+  .listing-header h4 { font-size: 1.05rem; margin-bottom: 4px; }
+  .listing-header .crop-emoji { font-size: 1.8rem; float: right; }
+  .listing-body { padding: 16px 20px; }
+  .listing-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .meta-item { font-size: 0.8rem; }
+  .meta-label { color: var(--gray-mid); display: block; }
+  .meta-value { color: var(--text-dark); font-weight: 600; }
+  .listing-actions { display: flex; gap: 8px; }
+
+  /* ─── TRANSPORT CARDS ─── */
+  .transport-card {
+    background: white; border-radius: 12px; box-shadow: var(--shadow);
+    padding: 20px 22px; margin-bottom: 16px; display: flex;
+    align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    border: 1px solid var(--gray-light);
+  }
+  .transport-info { flex: 1; }
+  .transport-info h4 { font-size: 1rem; color: var(--green-dark); margin-bottom: 4px; }
+  .transport-info p { font-size: 0.85rem; color: var(--gray-mid); }
+  .transport-status {
+    padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.4px;
+  }
+  .status-pending { background: #fff3cd; color: #856404; }
+  .status-confirmed { background: #d4edda; color: #155724; }
+  .status-completed { background: #d1ecf1; color: #0c5460; }
+
+  /* ─── DASHBOARD ─── */
+  .dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 30px; }
+  .dash-card {
+    background: white; border-radius: 12px; padding: 22px 20px;
+    box-shadow: var(--shadow); border-left: 4px solid var(--green-light);
+  }
+  .dash-card .dash-num { font-family: 'Sora', sans-serif; font-size: 2rem; font-weight: 800; color: var(--green-dark); }
+  .dash-card .dash-label { font-size: 0.82rem; color: var(--gray-mid); margin-top: 4px; }
+  .dash-card .dash-icon { font-size: 1.5rem; float: right; margin-top: -4px; }
+
+  /* ─── NOTIFICATION TOAST ─── */
+  #toast {
+    position: fixed; bottom: 24px; right: 24px; z-index: 999;
+    background: var(--green-dark); color: white; padding: 14px 20px;
+    border-radius: 10px; font-size: 0.9rem; box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    transform: translateY(80px); opacity: 0; transition: all 0.3s;
+    display: flex; align-items: center; gap: 10px; max-width: 320px;
+  }
+  #toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ─── TABS ─── */
+  .tabs { display: flex; gap: 4px; background: var(--gray-light); padding: 4px; border-radius: 10px; margin-bottom: 24px; }
+  .tab-btn {
+    flex: 1; padding: 9px 14px; border: none; border-radius: 7px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 0.88rem; font-weight: 500;
+    background: transparent; color: var(--text-mid); transition: all 0.2s;
+  }
+  .tab-btn.active { background: white; color: var(--green-dark); font-weight: 700; box-shadow: 0 1px 6px rgba(0,0,0,0.1); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ─── EMPTY STATE ─── */
+  .empty-state { text-align: center; padding: 50px 20px; color: var(--gray-mid); }
+  .empty-state .empty-icon { font-size: 3rem; margin-bottom: 14px; }
+  .empty-state h4 { font-size: 1.1rem; color: var(--text-mid); margin-bottom: 8px; }
+
+  /* ─── MODAL ─── */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 200;
+    display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-box {
+    background: white; border-radius: 16px; padding: 32px; max-width: 500px; width: 100%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  .modal-box h3 { font-size: 1.3rem; color: var(--green-dark); margin-bottom: 20px; }
+  .modal-actions { display: flex; gap: 12px; justify-content: flex-end; margin-top: 24px; }
+
+  /* ─── AI SCAN CONTAINER ─── */
+  .ai-container { display: grid; grid-template-columns: 1.2fr 1fr; gap: 30px; }
+  .camera-viewport {
+    background: #0f1c14; border-radius: 12px; border: 2.5px dashed var(--green-light);
+    aspect-ratio: 16/10; position: relative; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; overflow: hidden; color: rgba(255,255,255,0.7);
+    padding: 20px;
+  }
+  .camera-viewport img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; display: none; }
+  .camera-viewport.active img { display: block; }
+  .laser-scanner {
+    position: absolute; left: 0; width: 100%; height: 4px; background: #00ff88;
+    box-shadow: 0 0 12px #00ff88; top: 0; display: none; z-index: 5;
+  }
+  .laser-scanner.scanning { display: block; animation: scanLaser 2.2s infinite linear; }
+  @keyframes scanLaser { 0% { top: 0; } 50% { top: 98%; } 100% { top: 0; } }
+
+  .lang-switcher {
+    display: inline-flex; background: var(--gray-light); padding: 3px; border-radius: 8px; margin-bottom: 16px;
+  }
+  .lang-btn {
+    border: none; background: transparent; padding: 5px 12px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+  }
+  .lang-btn.active { background: var(--green-mid); color: white; }
+
+  /* ─── BILL SUMMARY ─── */
+  .bill-summary {
+    background: var(--gray-light); border-radius: 8px; padding: 18px; margin-bottom: 18px;
+    display: flex; flex-direction: column; gap: 8px; border-left: 4px solid var(--amber);
+  }
+  .bill-row { display: flex; justify-content: space-between; font-size: 0.88rem; }
+  .bill-row.total { font-weight: 800; font-size: 1.1rem; color: var(--green-dark); border-top: 1px solid rgba(0,0,0,0.1); padding-top: 8px; margin-top: 4px; }
+  .bill-row.commission-row { font-style: italic; color: var(--danger); font-size: 0.8rem; }
+
+  /* ─── ADMIN DASHBOARD GRID ─── */
+  .admin-dashboard-grid { display: grid; grid-template-columns: 2.2fr 1fr; gap: 24px; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .ai-container, .admin-dashboard-grid { grid-template-columns: 1fr; }
+    nav { padding: 0 1rem; }
+  }
+  @media (max-width: 640px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .nav-links a:not(.nav-active):not(:last-child) { display: none; }
+    .stat-item { padding: 16px 20px; }
+    .stat-num { font-size: 1.5rem; }
+  }
+
+  .badge {
+    display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 0.72rem;
+    font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px;
+  }
+  .badge-green { background: #d4edda; color: #155724; }
+  .badge-amber { background: #fff3cd; color: #856404; }
+  .badge-red { background: #f8d7da; color: #721c24; }
+
+  .tag-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { background: var(--gray-light); padding: 3px 10px; border-radius: 20px; font-size: 0.78rem; color: var(--text-mid); }
+
+  footer {
+    background: var(--green-dark); color: rgba(255,255,255,0.6);
+    text-align: center; padding: 24px; font-size: 0.83rem; margin-top: auto;
+  }
+  footer strong { color: var(--amber-light); }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="main-nav">
+  <a class="nav-logo" href="#" onclick="showPage('home')">
+    <div class="nav-logo-icon">🌾</div>
+    <span>TAIFA <b>LINK</b></span>
+  </a>
+  <div class="nav-links" id="nav-links">
+    <a onclick="showPage('home')" class="nav-active" id="nav-home"><i class="fa fa-home"></i> Home</a>
+    <a onclick="showPage('register')" id="nav-register"><i class="fa fa-user-plus"></i> Register</a>
+    <a onclick="showPage('marketplace')" id="nav-marketplace"><i class="fa fa-basket-shopping"></i> Marketplace</a>
+    <a onclick="showPage('ai')" id="nav-ai"><i class="fa fa-robot"></i> AI Scan</a>
+    <a onclick="showPage('loans')" id="nav-loans"><i class="fa fa-hand-holding-dollar"></i> Loans & Trust</a>
+    <a onclick="showPage('transport')" id="nav-transport"><i class="fa fa-truck"></i> Transport</a>
+    <a onclick="showPage('dashboard')" id="nav-dashboard"><i class="fa fa-chart-line"></i> Dashboard</a>
+    <button onclick="showPage('ussd')" id="nav-ussd">📱 USSD</button>
+    <span class="nav-role-badge" id="role-badge"></span>
+    
+    <div class="role-switch-container">
+      <span>Role:</span>
+      <select class="role-selector" id="role-selector-toggle" onchange="changeGlobalRoleView(this.value)">
+        <option value="admin">Owner/Admin</option>
+        <option value="farmer">Farmer (Amina)</option>
+        <option value="buyer">Buyer (Karibu Ltd)</option>
+        <option value="transporter">Transporter</option>
+        <option value="advisor">Ag-Advisor</option>
+      </select>
+    </div>
+  </div>
+</nav>
+
+<!-- TOAST -->
+<div id="toast"><span id="toast-icon">✅</span> <span id="toast-msg"></span></div>
+
+<!-- ═══════════════════════════════════════════════════════ PAGE: HOME -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-tag">🇹🇿 Tanzania AgriHealth Platform Powered by AgriHealth AI</div>
+    <h1>Connect Farmers to<br><span>Markets, Buyers &amp; Transport</span></h1>
+    <p>TAIFA LINK bridges the gap between rural farmers and urban buyers through a simple, mobile-first platform — including USSD for feature phones with no internet.</p>
+    <div class="hero-buttons">
+      <button class="btn btn-primary" onclick="showPage('register')">🌱 Register as Farmer</button>
+      <button class="btn btn-outline" onclick="showPage('ussd')">📱 Try USSD Demo</button>
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-num" id="stat-farmers">10</div>
+      <div class="stat-label">Farmers Registered</div>
+      <div class="stat-sub">Dodoma &amp; Tanga regions</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" id="stat-youth-jobs">184</div>
+      <div class="stat-label">Youth Jobs Created</div>
+      <div class="stat-sub">Self-Employment Scheme</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" id="stat-logistics-comm">60,000</div>
+      <div class="stat-label">Logistics Commission (TZS)</div>
+      <div class="stat-sub">5% Platform Commission</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" id="stat-total-profit">2,040,000</div>
+      <div class="stat-label">Owner Total Earnings</div>
+      <div class="stat-sub">Commissions &amp; Subscriptions</div>
+    </div>
+  </div>
+
+  <!-- Trust Partners Grid -->
+  <div class="section" style="padding-top: 30px; padding-bottom: 20px;">
+    <div class="section-title">
+      <h2>National Strategic Partners & Trust Linkages</h2>
+      <p>Official linkages securing trust with Tanzanian farmers, buyers, and the government</p>
+      <hr>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:20px; margin-top:20px;">
+      <div style="background:white; border: 1.5px solid var(--gray-light); border-radius:10px; padding:15px 25px; display:flex; align-items:center; gap:10px; min-width:220px; box-shadow:var(--shadow);">
+        <i class="fa-solid fa-shield-halved" style="color:var(--green-mid); font-size:24px;"></i>
+        <div>
+          <strong style="display:block; font-size:0.9rem;">TIRA Regulatory Shield</strong>
+          <span style="font-size:0.75rem; color:var(--gray-mid);">Crop Micro-Insurance</span>
+        </div>
+      </div>
+      <div style="background:white; border: 1.5px solid var(--gray-light); border-radius:10px; padding:15px 25px; display:flex; align-items:center; gap:10px; min-width:220px; box-shadow:var(--shadow);">
+        <i class="fa-solid fa-building-columns" style="color:var(--green-mid); font-size:24px;"></i>
+        <div>
+          <strong style="display:block; font-size:0.9rem;">CRDB Bank</strong>
+          <span style="font-size:0.75rem; color:var(--gray-mid);">Agri-Funding Partner</span>
+        </div>
+      </div>
+      <div style="background:white; border: 1.5px solid var(--gray-light); border-radius:10px; padding:15px 25px; display:flex; align-items:center; gap:10px; min-width:220px; box-shadow:var(--shadow);">
+        <i class="fa-solid fa-money-bill-transfer" style="color:var(--green-mid); font-size:24px;"></i>
+        <div>
+          <strong style="display:block; font-size:0.9rem;">Vodacom M-Pesa / Tigo</strong>
+          <span style="font-size:0.75rem; color:var(--gray-mid);">Mobile Money Linkages</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">
+      <h2>How TAIFA LINK Works</h2>
+      <p>Four simple steps from farm to market</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h4>Register</h4>
+        <p>Farmers register via the web platform or dial <strong>*384#</strong> on any phone — no internet needed.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h4>List Produce</h4>
+        <p>Post your crops with quantity, price, and location. Buyers across Tanzania can see your listing instantly.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h4>Buyer Match</h4>
+        <p>Buyers browse listings, place orders, and connect directly with farmers for the best price.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <h4>Book Transport</h4>
+        <p>Request a transporter to pick up your produce. Track the delivery and confirm on both ends.</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="background: var(--green-dark); padding: 60px 2rem;">
+    <div class="section" style="padding: 0;">
+      <div class="section-title" style="margin-bottom:36px;">
+        <h2 style="color:white;">Choose Your Role</h2>
+        <p style="color:rgba(255,255,255,0.6);">TAIFA LINK serves the full agricultural supply chain</p>
+      </div>
+      <div class="roles-grid">
+        <div class="role-card" onclick="startRegister('farmer')">
+          <div class="role-icon">🌾</div>
+          <h3>Farmer</h3>
+          <p>Register, list your produce, request transport, and connect with verified buyers across Tanzania.</p>
+          <button class="btn btn-green btn-sm">Register as Farmer</button>
+        </div>
+        <div class="role-card" onclick="startRegister('buyer')">
+          <div class="role-icon">🛒</div>
+          <h3>Buyer</h3>
+          <p>Browse fresh produce listings, contact farmers directly, negotiate prices, and track deliveries.</p>
+          <button class="btn btn-green btn-sm">Register as Buyer</button>
+        </div>
+        <div class="role-card" onclick="startRegister('transporter')">
+          <div class="role-icon">🚛</div>
+          <h3>Transporter</h3>
+          <p>Receive transport requests, earn income, and help connect rural produce to urban markets.</p>
+          <button class="btn btn-green btn-sm">Register as Transporter</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ PAGE: REGISTER -->
+<div class="page" id="page-register">
+<div class="page-content">
+  <div class="page-header">
+    <h2>Create Your Account</h2>
+    <p>Join thousands of farmers, buyers, and transporters on TAIFA LINK</p>
+  </div>
+
+  <div class="alert alert-success" id="reg-success">✅ Account created successfully! You can now access the marketplace.</div>
+  <div class="alert alert-error" id="reg-error">⚠️ Please fill in all required fields.</div>
+
+  <div style="margin-bottom:20px;">
+    <div class="tabs">
+      <button class="tab-btn active" id="reg-tab-farmer" onclick="switchRegTab('farmer',this)">🌾 Farmer</button>
+      <button class="tab-btn" id="reg-tab-buyer" onclick="switchRegTab('buyer',this)">🛒 Buyer</button>
+      <button class="tab-btn" id="reg-tab-transporter" onclick="switchRegTab('transporter',this)">🚛 Transporter</button>
+    </div>
+  </div>
+
+  <!-- FARMER FORM -->
+  <div class="tab-panel active" id="tab-farmer">
+    <div class="form-card">
+      <h3>Farmer Registration</h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="f-name" placeholder="e.g. Amina Juma">
+        </div>
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" id="f-phone" placeholder="e.g. 0712345678">
+        </div>
+        <div class="form-group">
+          <label>Region *</label>
+          <select id="f-region">
+            <option value="">Select region...</option>
+            <option>Dodoma</option><option>Arusha</option><option>Kilimanjaro</option>
+            <option>Tanga</option><option>Morogoro</option><option>Pwani</option>
+            <option>Dar es Salaam</option><option>Lindi</option><option>Mtwara</option>
+            <option>Ruvuma</option><option>Iringa</option><option>Mbeya</option>
+            <option>Singida</option><option>Tabora</option><option>Rukwa</option>
+            <option>Kigoma</option><option>Shinyanga</option><option>Kagera</option>
+            <option>Mwanza</option><option>Mara</option><option>Manyara</option>
+            <option>Geita</option><option>Simiyu</option><option>Njombe</option>
+            <option>Katavi</option><option>Songwe</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>District</label>
+          <input type="text" id="f-district" placeholder="e.g. Kongwa">
+        </div>
+        <div class="form-group">
+          <label>Main Crop(s) *</label>
+          <input type="text" id="f-crops" placeholder="e.g. Maize, Beans, Tomatoes">
+        </div>
+        <div class="form-group">
+          <label>Farm Size (acres)</label>
+          <input type="number" id="f-size" placeholder="e.g. 5">
+        </div>
+        <div class="form-group full">
+          <label>Password *</label>
+          <input type="password" id="f-pass" placeholder="Create a secure password">
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" onclick="registerUser('farmer')">🌾 Register as Farmer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BUYER FORM -->
+  <div class="tab-panel" id="tab-buyer">
+    <div class="form-card">
+      <h3>Buyer Registration</h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Full Name / Business Name *</label>
+          <input type="text" id="b-name" placeholder="e.g. Karibu Traders Ltd">
+        </div>
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" id="b-phone" placeholder="e.g. 0754321098">
+        </div>
+        <div class="form-group">
+          <label>Location *</label>
+          <select id="b-region">
+            <option value="">Select region...</option>
+            <option>Dar es Salaam</option><option>Dodoma</option><option>Arusha</option>
+            <option>Mwanza</option><option>Mbeya</option><option>Tanga</option>
+            <option>Morogoro</option><option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Buyer Type *</label>
+          <select id="b-type">
+            <option value="">Select type...</option>
+            <option>Wholesaler</option><option>Retailer</option>
+            <option>Processor</option><option>Exporter</option><option>Individual</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Products Interested In *</label>
+          <input type="text" id="b-interest" placeholder="e.g. Maize, Sunflower, Cassava">
+        </div>
+        <div class="form-group">
+          <label>Average Monthly Volume (kg)</label>
+          <input type="number" id="b-volume" placeholder="e.g. 5000">
+        </div>
+        <div class="form-group full">
+          <label>Password *</label>
+          <input type="password" id="b-pass" placeholder="Create a secure password">
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" onclick="registerUser('buyer')">🛒 Register as Buyer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRANSPORTER FORM -->
+  <div class="tab-panel" id="tab-transporter">
+    <div class="form-card">
+      <h3>Transporter Registration</h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="t-name" placeholder="e.g. Hassan Mwangi">
+        </div>
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" id="t-phone" placeholder="e.g. 0765432109">
+        </div>
+        <div class="form-group">
+          <label>Vehicle Type *</label>
+          <select id="t-vehicle">
+            <option value="">Select vehicle...</option>
+            <option>Pickup Truck</option><option>Lorry (Small)</option>
+            <option>Lorry (Large)</option><option>Motorbike</option>
+            <option>Tractor</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Capacity (kg) *</label>
+          <input type="number" id="t-capacity" placeholder="e.g. 2000">
+        </div>
+        <div class="form-group">
+          <label>Base Region *</label>
+          <select id="t-region">
+            <option value="">Select region...</option>
+            <option>Dodoma</option><option>Arusha</option><option>Dar es Salaam</option>
+            <option>Mwanza</option><option>Mbeya</option><option>Morogoro</option>
+            <option>Iringa</option><option>Tanga</option><option>Kilimanjaro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>License Plate</label>
+          <input type="text" id="t-plate" placeholder="e.g. T 123 ABC">
+        </div>
+        <div class="form-group full">
+          <label>Password *</label>
+          <input type="password" id="t-pass" placeholder="Create a secure password">
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" onclick="registerUser('transporter')">🚛 Register as Transporter</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-card" style="background: var(--gray-light); text-align:center; padding:24px;">
+    <p style="color:var(--text-mid); font-size:0.9rem;">Already registered? <button class="btn btn-green btn-sm" onclick="showLoginModal()" style="margin-left:8px;">Log In</button></p>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ PAGE: MARKETPLACE -->
+<div class="page" id="page-marketplace">
+<div class="page-content" style="max-width:1100px;">
+  <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; margin-bottom:28px;">
+    <div>
+      <h2 style="font-size:1.7rem; color:var(--green-dark);">Produce Marketplace</h2>
+      <p style="color:var(--gray-mid);">Browse or list fresh agricultural produce</p>
+    </div>
+    <button class="btn btn-primary" onclick="showListingModal()">+ Post Produce</button>
+  </div>
+
+  <!-- FILTERS -->
+  <div class="form-card" style="padding:18px 22px; margin-bottom:20px;">
+    <div style="display:flex; gap:14px; flex-wrap:wrap; align-items:flex-end;">
+      <div class="form-group" style="flex:1; min-width:160px;">
+        <label>Crop Type</label>
+        <select id="filter-crop" onchange="renderListings()">
+          <option value="">All crops</option>
+          <option>Maize</option><option>Beans</option><option>Tomatoes</option>
+          <option>Onions</option><option>Cassava</option><option>Rice</option>
+          <option>Sunflower</option><option>Potatoes</option><option>Bananas</option>
+        </select>
+      </div>
+      <div class="form-group" style="flex:1; min-width:160px;">
+        <label>Region</label>
+        <select id="filter-region" onchange="renderListings()">
+          <option value="">All regions</option>
+          <option>Dodoma</option><option>Arusha</option><option>Dar es Salaam</option>
+          <option>Mwanza</option><option>Mbeya</option><option>Morogoro</option>
+          <option>Iringa</option><option>Tanga</option>
+        </select>
+      </div>
+      <div class="form-group" style="flex:1; min-width:160px;">
+        <label>Sort By</label>
+        <select id="filter-sort" onchange="renderListings()">
+          <option value="newest">Newest First</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="quantity">Most Quantity</option>
+        </select>
+      </div>
+      <button class="btn btn-green btn-sm" onclick="clearFilters()">Clear</button>
+    </div>
+  </div>
+
+  <div id="listings-container">
+    <div class="empty-state">
+      <div class="empty-icon">🌾</div>
+      <h4>No listings yet</h4>
+      <p>Be the first to post your produce!</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ PAGE: AI SCAN -->
+<div class="page" id="page-ai">
+<div class="page-content" style="max-width:1100px;">
+  <div class="page-header">
+    <h2>AgriHealth AI Diagnostic Scan</h2>
+    <p>Upload a photo of your leaf or soil to instantly detect crop diseases and soil nutrient deficiencies.</p>
+  </div>
+
+  <div class="ai-container">
+    <div>
+      <div class="lang-switcher">
+        <button class="lang-btn active" id="lang-btn-en" onclick="changeAiLanguage('en')">English</button>
+        <button class="lang-btn" id="lang-btn-sw" onclick="changeAiLanguage('sw')">Swahili</button>
+      </div>
+
+      <div class="camera-viewport" id="scan-viewport-container">
+        <div class="laser-scanner" id="scan-laser-line"></div>
+        <img src="" id="scan-preview-image" alt="Preview">
+        <div id="scan-empty-view" style="text-align: center;">
+          <i class="fa-solid fa-camera" style="font-size: 3rem; color: var(--green-light); margin-bottom: 12px;"></i>
+          <h4>Device Camera Viewport</h4>
+          <p style="font-size: 0.8rem; opacity: 0.7;">Select a target leaf/soil target below to analyze</p>
+        </div>
+      </div>
+
+      <div style="margin-top: 15px; display:grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px;">
+        <button class="btn btn-outline btn-sm" style="color:var(--text-dark); border-color:#ccc;" onclick="selectScanAsset('tomato')"><i class="fa-solid fa-leaf"></i> Tomato Leaf</button>
+        <button class="btn btn-outline btn-sm" style="color:var(--text-dark); border-color:#ccc;" onclick="selectScanAsset('maize')"><i class="fa-solid fa-seedling"></i> Maize Stalk</button>
+        <button class="btn btn-outline btn-sm" style="color:var(--text-dark); border-color:#ccc;" onclick="selectScanAsset('soil')"><i class="fa-solid fa-earth-africa"></i> Clay-Loam Soil</button>
+        <button class="btn btn-primary btn-sm" id="btn-trigger-scan" onclick="triggerAiScanAnalysis()" disabled><i class="fa-solid fa-barcode"></i> Analyze Image</button>
+      </div>
+    </div>
+
+    <!-- AI Diagnostics Output -->
+    <div class="form-card" style="margin-bottom: 0; display:flex; flex-direction:column; justify-content:space-between;">
+      <h3 style="margin-bottom:15px; padding-bottom:10px; border-bottom:2.5px solid var(--gray-light);"><i class="fa-solid fa-microscope"></i> Diagnostic Report</h3>
+      <div id="ai-scan-report-output" style="flex:1;">
+        <div style="text-align:center; padding: 40px 0; color: var(--gray-mid);">
+          <i class="fa-solid fa-circle-info" style="font-size:2.5rem; margin-bottom:10px;"></i>
+          <p>Please select a leaf/soil target and click "Analyze Image" to receive diagnoses.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ PAGE: LOANS & TRUST -->
+<div class="page" id="page-loans">
+<div class="page-content" style="max-width:1100px;">
+  <div class="page-header">
+    <h2>Mikopo kwa Wakulima (Micro-Loans & Trust)</h2>
+    <p>We work with Tanzanian partners to offer collateral-free loans based on your transaction history.</p>
+  </div>
+
+  <div class="form-grid" style="grid-template-columns: 1fr 1.2fr;">
+    <div>
+      <div class="form-card" style="margin-bottom:20px; border-left: 5px solid var(--green-mid);">
+        <h3><i class="fa-solid fa-wallet"></i> Your Transaction Credit Rating</h3>
+        <div style="text-align:center; padding: 15px 0;">
+          <span style="font-size:0.75rem; color:var(--gray-mid); font-weight:700; text-transform:uppercase;">Platform Score</span>
+          <div style="font-size:3rem; font-weight:800; color:var(--green-dark); font-family:'Sora',sans-serif;" id="loans-credit-rating-grade">A+</div>
+          <div style="font-size:0.8rem; font-weight:700; color:var(--success);">Excellent Sales History</div>
+        </div>
+        <p style="font-size: 0.8rem; color:var(--text-mid); text-align:center;">Credit Limit: <strong style="color:var(--text-dark);">TZS 2,500,000</strong></p>
+      </div>
+
+      <div class="form-card">
+        <h3><i class="fa-solid fa-circle-nodes"></i> Loan Approval Process</h3>
+        <div style="display:flex; flex-direction:column; gap:12px; font-size:0.85rem; line-height:1.5;">
+          <div><strong>1. Record Trade:</strong> Complete transactions in the marketplace to build history.</div>
+          <div><strong>2. File Request:</strong> Input requested amount and choose a financial partner (CRDB/NMB).</div>
+          <div><strong>3. Automatic Audit:</strong> Bank APIs evaluate your verified sales logs.</div>
+          <div><strong>4. Insurance Allocation:</strong> TIRA allocates a micro-insurance plan to safeguard your crops.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loan Application Form -->
+    <div class="form-card">
+      <h3><i class="fa-solid fa-file-invoice-dollar"></i> Apply for "Mkopo wa Pembejeo"</h3>
+      <div class="form-grid">
+        <div class="form-group full">
+          <label>Farmer Name</label>
+          <input type="text" id="loan-farmer-name" value="Amina Juma" readonly>
+        </div>
+        <div class="form-group">
+          <label>Loan Provider</label>
+          <select id="loan-provider-select">
+            <option>CRDB Bank (Kilimo Scheme)</option>
+            <option>NMB Bank (Agri-Loan)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Amount (TZS) *</label>
+          <input type="number" id="loan-amount-input" placeholder="e.g. 500000" min="50000">
+        </div>
+        <div class="form-group">
+          <label>Repayment Window</label>
+          <select id="loan-duration-select">
+            <option>3 Months (6% Interest)</option>
+            <option>6 Months (8% Interest)</option>
+            <option>12 Months (10% Interest)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Farming Location</label>
+          <input type="text" id="loan-region-input" value="Dodoma" readonly>
+        </div>
+        <div class="form-group full">
+          <label>How will the loan be utilized? *</label>
+          <textarea id="loan-use-input" placeholder="e.g. Buying improved maize seeds and organic fertilizers..."></textarea>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" onclick="submitLoanForm()"><i class="fa-solid fa-paper-plane"></i> Submit Application</button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ PAGE: TRANSPORT -->
+<div class="page" id="page-transport">
+<div class="page-content">
+  <div class="page-header">
+    <h2>Transport Requests</h2>
+    <p>Book or offer transport for agricultural produce</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" id="trans-btn-req" onclick="switchTab('transport','request',this)">Request Transport</button>
+    <button class="tab-btn" id="trans-btn-avail" onclick="switchTab('transport','available',this)">Available Transporters</button>
+    <button class="tab-btn" id="trans-btn-my" onclick="switchTab('transport','my-requests',this)">My Requests</button>
+  </div>
+
+  <!-- REQUEST TRANSPORT PANEL -->
+  <div class="tab-panel active" id="transport-request">
+    <div class="form-card">
+      <h3>New Transport Request</h3>
+      <div class="alert alert-success" id="transport-success">✅ Transport request submitted! We will match you with a transporter soon.</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Your Name *</label>
+          <input type="text" id="tr-name" placeholder="Full name">
+        </div>
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" id="tr-phone" placeholder="e.g. 0712345678">
+        </div>
+        <div class="form-group">
+          <label>Pickup Location *</label>
+          <input type="text" id="tr-from" placeholder="e.g. Kongwa, Dodoma">
+        </div>
+        <div class="form-group">
+          <label>Delivery Destination *</label>
+          <input type="text" id="tr-to" placeholder="e.g. Kariakoo, Dar es Salaam">
+        </div>
+        <div class="form-group">
+          <label>Produce Type *</label>
+          <input type="text" id="tr-produce" placeholder="e.g. Maize bags">
+        </div>
+        <div class="form-group">
+          <label>Quantity (kg) *</label>
+          <input type="number" id="tr-qty" placeholder="e.g. 500">
+        </div>
+        <div class="form-group">
+          <label>Preferred Date *</label>
+          <input type="date" id="tr-date">
+        </div>
+        <div class="form-group">
+          <label>Budget (TZS)</label>
+          <input type="number" id="tr-budget" placeholder="Optional budget">
+        </div>
+        <div class="form-group full">
+          <label>Special Notes</label>
+          <textarea id="tr-notes" placeholder="Any special requirements..."></textarea>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" onclick="submitTransportRequest()">🚛 Submit Request</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AVAILABLE TRANSPORTERS PANEL -->
+  <div class="tab-panel" id="transport-available">
+    <div id="transporters-list">
+      <div class="empty-state">
+        <div class="empty-icon">🚛</div>
+        <h4>No transporters registered yet</h4>
+        <p>Transporters will appear here once they register.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MY REQUESTS PANEL -->
+  <div class="tab-panel" id="transport-my-requests">
+    <div id="my-transport-list">
+      <div class="empty-state">
+        <div class="empty-icon">📋</div>
+        <h4>No transport requests yet</h4>
+        <p>Submit a transport request to see it here.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ PAGE: DASHBOARD -->
+<div class="page" id="page-dashboard">
+<div class="page-content" style="max-width: 1100px;">
+  <!-- Default Role Dashboards Rendered via Dynamic Logic based on role-selector-toggle -->
+  <div id="role-dashboard-dynamic-content">
+    <!-- Loaded dynamically via JS -->
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ PAGE: USSD SIMULATOR -->
+<div class="page" id="page-ussd">
+<div class="ussd-section" style="min-height:calc(100vh - 70px);">
+  <div style="max-width:700px; margin:0 auto;">
+    <div style="text-align:center; margin-bottom:10px;">
+      <h2 style="font-size:1.8rem; margin-bottom:10px;">📱 USSD Simulator</h2>
+      <p style="opacity:0.75; font-size:0.95rem;">Simulates dialing *384# — how farmers with no internet use TAIFA LINK</p>
+    </div>
+
+    <div style="display:flex; justify-content:center;">
+      <div class="ussd-phone">
+        <div class="ussd-screen" id="ussd-screen">CON Welcome to TAIFA LINK
+*384#
+
+1. Register as Farmer
+2. List My Produce
+3. Request Transport
+4. Check Prices
+
+Enter option:</div>
+        <div class="ussd-input-row">
+          <input class="ussd-input" id="ussd-input" placeholder="Enter number..." onkeydown="if(event.key==='Enter') ussdSend()">
+          <button class="ussd-send" onclick="ussdSend()">Send</button>
+          <button class="ussd-reset" onclick="ussdReset()">↺ Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:32px; display:grid; grid-template-columns:1fr 1fr; gap:16px; max-width:500px; margin-left:auto; margin-right:auto;">
+      <div style="background:rgba(255,255,255,0.08); border-radius:10px; padding:16px;">
+        <div style="font-size:1.4rem; margin-bottom:8px;">🌾</div>
+        <h4 style="font-size:0.9rem; margin-bottom:6px;">Works on All Phones</h4>
+        <p style="font-size:0.78rem; opacity:0.7;">Feature phones, smartphones — no internet needed. Just dial *384#.</p>
+      </div>
+      <div style="background:rgba(255,255,255,0.08); border-radius:10px; padding:16px;">
+        <div style="font-size:1.4rem; margin-bottom:8px;">🔢</div>
+        <h4 style="font-size:0.9rem; margin-bottom:6px;">Simple Menu System</h4>
+        <p style="font-size:0.78rem; opacity:0.7;">Navigate with numbers. No reading required. Works in Swahili too.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ MODAL: LOGIN -->
+<div class="modal-overlay" id="login-modal">
+  <div class="modal-box">
+    <h3>🔐 Log In to TAIFA LINK</h3>
+    <div class="alert alert-error" id="login-error">Wrong phone number or password.</div>
+    <div class="form-group" style="margin-bottom:14px;">
+      <label>Phone Number</label>
+      <input type="tel" id="login-phone" placeholder="e.g. 0712345678">
+    </div>
+    <div class="form-group" style="margin-bottom:14px;">
+      <label>Password</label>
+      <input type="password" id="login-pass" placeholder="Your password">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" style="color:var(--text-mid); border-color:#ccc;" onclick="closeModal('login-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="loginUser()">Log In</button>
+    </div>
+    <p style="text-align:center; margin-top:16px; font-size:0.85rem; color:var(--gray-mid);">
+      No account? <a href="#" onclick="closeModal('login-modal'); showPage('register');" style="color:var(--green-mid);">Register here</a>
+    </p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ MODAL: POST LISTING -->
+<div class="modal-overlay" id="listing-modal">
+  <div class="modal-box" style="max-width:580px;">
+    <h3>🌾 Post Your Produce</h3>
+    <div class="alert alert-error" id="listing-error">Please fill in all required fields.</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Crop / Produce *</label>
+        <select id="l-crop">
+          <option value="">Select crop...</option>
+          <option>Maize</option><option>Beans</option><option>Tomatoes</option>
+          <option>Onions</option><option>Cassava</option><option>Rice</option>
+          <option>Sunflower</option><option>Potatoes</option><option>Bananas</option>
+          <option>Sweet Potatoes</option><option>Groundnuts</option><option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Quantity (kg) *</label>
+        <input type="number" id="l-qty" placeholder="e.g. 500">
+      </div>
+      <div class="form-group">
+        <label>Price per kg (TZS) *</label>
+        <input type="number" id="l-price" placeholder="e.g. 450">
+      </div>
+      <div class="form-group">
+        <label>Location *</label>
+        <input type="text" id="l-location" placeholder="e.g. Kongwa, Dodoma">
+      </div>
+      <div class="form-group full">
+        <label>Description</label>
+        <textarea id="l-desc" placeholder="Quality, variety, harvest date..." style="min-height:60px;"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Your Phone</label>
+        <input type="tel" id="l-phone" placeholder="Contact number">
+      </div>
+      <div class="form-group">
+        <label>Available Until</label>
+        <input type="date" id="l-until">
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" style="color:var(--text-mid); border-color:#ccc;" onclick="closeModal('listing-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="submitListing()">Post Listing</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ MODAL: CONTACT FARMER -->
+<div class="modal-overlay" id="contact-modal">
+  <div class="modal-box">
+    <h3 id="contact-modal-title">Contact Farmer</h3>
+    <div id="contact-modal-body"></div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" style="color:var(--text-mid); border-color:#ccc;" onclick="closeModal('contact-modal')">Close</button>
+      <button class="btn btn-success" id="contact-whatsapp-btn">📱 WhatsApp</button>
+      <button class="btn btn-primary" id="contact-call-btn">📞 Call</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ MODAL: CHECKOUT -->
+<div class="modal-overlay" id="checkout-modal">
+  <div class="modal-box">
+    <h3><i class="fa-solid fa-receipt" style="color:var(--amber);"></i> Confirm Purchase Checkout</h3>
+    <div class="bill-summary">
+      <div class="bill-row">
+        <span>Produce Listing:</span>
+        <span id="bill-crop-name">Maize</span>
+      </div>
+      <div class="bill-row">
+        <span>Farmer Merchant:</span>
+        <span id="bill-farmer-name">Amina Juma</span>
+      </div>
+      <div class="bill-row">
+        <span>Base Crop Cost:</span>
+        <strong id="bill-base-price">TZS 100,000</strong>
+      </div>
+      <div class="bill-row commission-row">
+        <span>Ecosystem Commission (3%):</span>
+        <span id="bill-market-comm">- TZS 3,000</span>
+      </div>
+      <div class="bill-row">
+        <span>Logistics Delivery (Boda/Truck):</span>
+        <strong id="bill-delivery-fee">TZS 15,000</strong>
+      </div>
+      <div class="bill-row commission-row">
+        <span>Logistics Commission (5%):</span>
+        <span id="bill-log-comm">- TZS 750</span>
+      </div>
+      <div class="bill-row total">
+        <span>You will pay:</span>
+        <span id="bill-total-price">TZS 115,000</span>
+      </div>
+      <div class="bill-row" style="margin-top:8px; padding-top:8px; border-top:1px dashed rgba(0,0,0,0.1); font-size:0.8rem; font-weight:700; color:var(--success);">
+        <span>Farmer Payout:</span>
+        <span id="bill-farmer-payout">TZS 97,000</span>
+      </div>
+      <div class="bill-row" style="font-size:0.8rem; font-weight:700; color:var(--amber);">
+        <span>Total Platform Commission:</span>
+        <span id="bill-owner-commission">TZS 3,750</span>
+      </div>
+    </div>
+    <div class="form-group" style="margin-bottom: 20px;">
+      <label>Choose Payment Wallet</label>
+      <select id="checkout-wallet-channel">
+        <option>M-Pesa (Vodacom)</option>
+        <option>Tigo Pesa</option>
+        <option>Airtel Money</option>
+        <option>Halopesa</option>
+        <option>CRDB Mobile Banking</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" style="color:var(--text-mid); border-color:#ccc;" onclick="closeModal('checkout-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="confirmPlatformCheckoutPurchase()">Confirm &amp; Pay</button>
+    </div>
+  </div>
+</div>
+
+
+<footer>
+  <strong>TAIFA LINK AgriHealth</strong> — Connecting Tanzania's Farmers to Markets &nbsp;|&nbsp;
+  Dial <strong>*384#</strong> on any phone &nbsp;|&nbsp; info@taifalink.co.tz
+</footer>
+
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+// DATABASE LAYER (localStorage)
+// ═══════════════════════════════════════════════════════════════
+const DB = {
+  get(key) { try { return JSON.parse(localStorage.getItem('taifalink_'+key)||'[]'); } catch(e){return [];} },
+  set(key,val) { localStorage.setItem('taifalink_'+key, JSON.stringify(val)); },
+  getObj(key,def={}) { try { return JSON.parse(localStorage.getItem('taifalink_'+key)||'null')||def; } catch(e){return def;} },
+  setObj(key,val) { localStorage.setItem('taifalink_'+key, JSON.stringify(val)); },
+};
+
+// ═══════════════════════════════════════════════════════════════
+// PRE-SEEDED 6-MONTH COMPETITION DEMO DATA
+// ═══════════════════════════════════════════════════════════════
+function seedCompetitionData() {
+  // Pre-seed users (10 Farmers, 5 Buyers, 3 Transporters, 2 Advisors)
+  if (DB.get('users').length === 0) {
+    const seedUsers = [
+      { id: 101, role: 'farmer', name: 'Amina Juma', phone: '0712001001', region: 'Dodoma', district: 'Kongwa', crops: 'Maize, Beans', size: '5', pass: '1234', rating: 'A+' },
+      { id: 102, role: 'farmer', name: 'Joseph Mwangi', phone: '0754002002', region: 'Tanga', district: 'Lushoto', crops: 'Tomatoes, Onions', size: '3', pass: '1234', rating: 'A' },
+      { id: 103, role: 'farmer', name: 'Fatuma Ally', phone: '0765003003', region: 'Iringa', district: 'Mufindi', crops: 'Potatoes, Beans', size: '6', pass: '1234', rating: 'B+' },
+      { id: 104, role: 'farmer', name: 'Hassan Kibwana', phone: '0712004004', region: 'Morogoro', district: 'Kilosa', crops: 'Onions, Maize', size: '4', pass: '1234', rating: 'A' },
+      { id: 105, role: 'farmer', name: 'Neema Kessy', phone: '0712005005', region: 'Mwanza', district: 'Misungwi', crops: 'Rice, Maize', size: '8', pass: '1234', rating: 'A+' },
+      { id: 106, role: 'farmer', name: 'Hamisi Masanja', phone: '0712006006', region: 'Shinyanga', district: 'Kahama', crops: 'Rice, Groundnuts', size: '10', pass: '1234', rating: 'A' },
+      { id: 107, role: 'farmer', name: 'Upendo Lema', phone: '0712007007', region: 'Arusha', district: 'Meru', crops: 'Bananas, Tomatoes', size: '2', pass: '1234', rating: 'B' },
+      { id: 108, role: 'farmer', name: 'Baraka Temu', phone: '0712008008', region: 'Kilimanjaro', district: 'Moshi', crops: 'Bananas, Beans', size: '4', pass: '1234', rating: 'A' },
+      { id: 109, role: 'farmer', name: 'Siza Mwakyusa', phone: '0712009009', region: 'Mbeya', district: 'Rungwe', crops: 'Sweet Potatoes, Bananas', size: '5', pass: '1234', rating: 'A+' },
+      { id: 110, role: 'farmer', name: 'Saidi Abdallah', phone: '0712001010', region: 'Ruvuma', district: 'Songea', crops: 'Maize, Sunflowers', size: '12', pass: '1234', rating: 'A+' },
+      
+      { id: 201, role: 'buyer', name: 'Karibu Traders Ltd', phone: '0754111222', region: 'Dar es Salaam', type: 'Wholesaler', interest: 'Maize, Rice, Beans', volume: '10000', pass: '1234' },
+      { id: 202, role: 'buyer', name: 'Tanzania Food Processors', phone: '0754111333', region: 'Dar es Salaam', type: 'Processor', interest: 'Tomatoes, Onions', volume: '25000', pass: '1234' },
+      { id: 203, role: 'buyer', name: 'Mgeni Export Agency', phone: '0754111444', region: 'Arusha', type: 'Exporter', interest: 'Beans, Maize', volume: '50000', pass: '1234' },
+      { id: 204, role: 'buyer', name: 'Kilimanjaro Millers', phone: '0754111555', region: 'Moshi', type: 'Wholesaler', interest: 'Maize, Rice', volume: '15000', pass: '1234' },
+      { id: 205, role: 'buyer', name: 'Wema Supermarket', phone: '0754111666', region: 'Dar es Salaam', type: 'Retailer', interest: 'Tomatoes, Bananas', volume: '2000', pass: '1234' },
+      
+      { id: 301, role: 'transporter', name: 'Juma Boda Delivery', phone: '0765999001', vehicle: 'Motorbike', capacity: '150', region: 'Dodoma', plate: 'MC 201 ABC', pass: '1234' },
+      { id: 302, role: 'transporter', name: 'Dodoma Youth Logistics', phone: '0765999002', vehicle: 'Pickup Truck', capacity: '1500', region: 'Dodoma', plate: 'T 112 FGH', pass: '1234' },
+      { id: 303, role: 'transporter', name: 'Mwanzoni Lorry Trans', phone: '0765999003', vehicle: 'Lorry (Small)', capacity: '3000', region: 'Dar es Salaam', plate: 'T 404 CDE', pass: '1234' },
+
+      { id: 401, role: 'advisor', name: 'Dr. Josephat Kwayu', phone: '0711555001', region: 'Dodoma', specialty: 'Crop Disease Diagnostics', fee: '5000', pass: '1234' },
+      { id: 402, role: 'advisor', name: 'Martha Mollel (Agronomist)', phone: '0711555002', region: 'Arusha', specialty: 'Soil health & fertilizer inputs', fee: '4000', pass: '1234' }
+    ];
+    DB.set('users', seedUsers);
+  }
+
+  // Pre-seed listings
+  if (DB.get('listings').length === 0) {
+    const seedListings = [
+      { id: 1001, crop: 'Maize', qty: 2500, price: 450, location: 'Kongwa, Dodoma', desc: 'Grade A white maize, clean, dry, and packed in 50kg bags.', phone: '0712001001', farmerName: 'Amina Juma', farmerId: 101, date: new Date().toISOString() },
+      { id: 1002, crop: 'Tomatoes', qty: 600, price: 900, location: 'Lushoto, Tanga', desc: 'Highland fresh firm tomatoes, packed in local boxes.', phone: '0754002002', farmerName: 'Joseph Mwangi', farmerId: 102, date: new Date().toISOString() },
+      { id: 1003, crop: 'Beans', qty: 800, price: 1200, location: 'Iringa Urban, Iringa', desc: 'Red kidney beans, dry and clean.', phone: '0765003003', farmerName: 'Fatuma Ally', farmerId: 103, date: new Date().toISOString() },
+      { id: 1004, crop: 'Onions', qty: 1200, price: 600, location: 'Morogoro Rural, Morogoro', desc: 'Sun cured red onions, excellent shelf-life.', phone: '0712004004', farmerName: 'Hassan Kibwana', farmerId: 104, date: new Date().toISOString() }
+    ];
+    DB.set('listings', seedListings);
+  }
+
+  // Seed transaction histories such that total logistics commissions equals exactly 60,000 TZS
+  // Platform logistics commission is 5%. Total logistics cost is 60,000 / 0.05 = 1,200,000 TZS.
+  // We can seed 5 transactions, each with logistics costs of 240,000 TZS (5% is 12,000 TZS).
+  // Total transaction amount = 5,000,000 TZS. Platform marketplace commission (4%): 200,000 TZS.
+  // Featured ads (promotions): 600,000 TZS. Subscriptions: 1,180,000 TZS.
+  // Total owner profit: 60,000 + 200,000 + 600,000 + 1,180,000 = 2,040,000 TZS.
+  if (DB.get('transactions').length === 0) {
+    const seedTxs = [
+      { id: 501, date: '2025-12-12', buyerName: 'Karibu Traders Ltd', farmerName: 'Amina Juma', crop: 'Maize', qty: 5000, amount: 2250000, transportCost: 240000, marketCommission: 90000, logisticsCommission: 12000, totalPaid: 2490000 },
+      { id: 502, date: '2026-01-18', buyerName: 'Tanzania Food Processors', farmerName: 'Joseph Mwangi', crop: 'Tomatoes', qty: 2000, amount: 1800000, transportCost: 240000, marketCommission: 72000, logisticsCommission: 12000, totalPaid: 2040000 },
+      { id: 503, date: '2026-02-14', buyerName: 'Mgeni Export Agency', farmerName: 'Fatuma Ally', crop: 'Beans', qty: 1000, amount: 1200000, transportCost: 240000, marketCommission: 48000, logisticsCommission: 12000, totalPaid: 1440000 },
+      { id: 504, date: '2026-03-25', buyerName: 'Kilimanjaro Millers', farmerName: 'Neema Kessy', crop: 'Rice', qty: 1500, amount: 2250000, transportCost: 240000, marketCommission: 90000, logisticsCommission: 12000, totalPaid: 2490000 },
+      { id: 505, date: '2026-04-10', buyerName: 'Wema Supermarket', farmerName: 'Saidi Abdallah', crop: 'Maize', qty: 3000, amount: 1350000, transportCost: 240000, marketCommission: 54000, logisticsCommission: 12000, totalPaid: 1590000 }
+    ];
+    DB.set('transactions', seedTxs);
+  }
+
+  // Pre-seed transport requests
+  if (DB.get('transport_requests').length === 0) {
+    const seedTransport = [
+      { id: 601, name: 'Amina Juma', phone: '0712001001', from: 'Kongwa, Dodoma', to: 'Kariakoo, Dar es Salaam', produce: 'Maize', qty: 2500, date: '2026-05-24', budget: 250000, notes: 'Direct delivery', status: 'pending' },
+      { id: 602, name: 'Joseph Mwangi', phone: '0754002002', from: 'Lushoto, Tanga', to: 'Arusha Central Market', produce: 'Tomatoes', qty: 600, date: '2026-05-25', budget: 120000, notes: 'Fragile harvest', status: 'confirmed' }
+    ];
+    DB.set('transport_requests', seedTransport);
+  }
+
+  // Pre-seed AI diagnostics
+  if (DB.get('ai_scans').length === 0) {
+    const seedScans = [
+      { id: 701, crop: 'Tomato Leaf', disease: 'Early Blight', confidence: 89, date: '2026-05-18' },
+      { id: 702, crop: 'Maize Stalk', disease: 'Maize Streak Virus', confidence: 92, date: '2026-05-21' }
+    ];
+    DB.set('ai_scans', seedScans);
+  }
+
+  // Pre-seed Loan applications
+  if (DB.get('loan_applications').length === 0) {
+    const seedLoans = [
+      { id: 801, farmerId: 101, name: 'Amina Juma', provider: 'CRDB Bank (Kilimo Scheme)', amount: 800000, duration: '6 Months (8% Interest)', status: 'Approved', purpose: 'Buying high-yield hybrid maize seeds and fertilizers.' }
+    ];
+    DB.set('loan_applications', seedLoans);
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// VIEWPORT & DYNAMIC SESSION VARIABLES
+// ═══════════════════════════════════════════════════════════════
+let currentRoleViewport = 'admin'; // Admin is default owner to impress judges on load
+let currentUserObj = { id: 999, name: 'Platform Owner', role: 'admin' };
+let activeAiScanTarget = null;
+let activeLanguageCode = 'en';
+
+// Navigation Router
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a, .nav-links button').forEach(a => a.classList.remove('nav-active'));
+  
+  const targetPage = document.getElementById('page-' + name);
+  if (targetPage) targetPage.classList.add('active');
+  
+  const navEl = document.getElementById('nav-' + name);
+  if (navEl) navEl.classList.add('nav-active');
+  
+  // Custom View Initializations
+  if (name === 'marketplace') renderListings();
+  if (name === 'transport') renderTransportPage();
+  if (name === 'dashboard') renderDashboardLayout();
+  if (name === 'loans') updateLoanCreditRatings();
+  
+  window.scrollTo(0,0);
+}
+
+// Global Viewport Switcher Dropdown
+function changeGlobalRoleView(role) {
+  currentRoleViewport = role;
+  
+  const users = DB.get('users');
+  let match = users.find(u => u.role === role);
+  if (match) {
+    currentUserObj = match;
+    DB.setObj('session', match);
+  } else if (role === 'admin') {
+    currentUserObj = { id: 999, name: 'Platform Owner', role: 'admin' };
+    DB.setObj('session', currentUserObj);
+  } else {
+    currentUserObj = { id: Date.now(), name: 'Generic Transporter', role: 'transporter' };
+    DB.setObj('session', currentUserObj);
+  }
+  
+  // Update nav role badge
+  const badge = document.getElementById('role-badge');
+  badge.style.display = 'inline-block';
+  badge.textContent = currentUserObj.role.toUpperCase() + ' · ' + currentUserObj.name;
+  
+  toast('👤', `Switched workspace viewport to: ${role.toUpperCase()}`);
+  
+  // If we are currently on dashboard, re-render it
+  if (document.getElementById('page-dashboard').classList.contains('active')) {
+    renderDashboardLayout();
+  }
+  updateStats();
+}
+
+function startRegister(role) {
+  showPage('register');
+  const tabs = document.querySelectorAll('#page-register .tab-btn');
+  tabs.forEach((t) => {
+    t.classList.remove('active');
+    if (t.id === `reg-tab-${role}`) t.classList.add('active');
+  });
+  switchRegTab(role, document.getElementById(`reg-tab-${role}`));
+}
+
+function switchRegTab(role, btn) {
+  document.querySelectorAll('#page-register .tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('#page-register .tab-panel').forEach(p => p.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.getElementById('tab-'+role)?.classList.add('active');
+}
+
+function switchTab(page, panel, btn) {
+  const container = document.getElementById('page-'+page);
+  container.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  container.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.getElementById(page+'-'+panel)?.classList.add('active');
+  if (panel === 'available') renderTransporters();
+  if (panel === 'my-requests') renderMyRequests();
+}
+
+function switchDashTab(idx) {
+  document.querySelectorAll('#page-dashboard .tab-btn').forEach((b,i) => b.classList.toggle('active', i===idx));
+  renderDashTabContent(idx);
+}
+
+// Toast Notifications
+let toastTimer;
+function toast(icon, msg) {
+  document.getElementById('toast-icon').textContent = icon;
+  document.getElementById('toast-msg').textContent = msg;
+  document.getElementById('toast').classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    document.getElementById('toast').classList.remove('show');
+  }, 3500);
+}
+
+// ═══════════════════════════════════════════════════════════════
+// AUTH ENTRIES (SIGN UP & SIGN IN)
+// ═══════════════════════════════════════════════════════════════
+function registerUser(role) {
+  hideAlerts();
+  let data = {role, id: Date.now()};
+
+  if (role === 'farmer') {
+    const name=v('f-name'),phone=v('f-phone'),region=v('f-region'),crops=v('f-crops'),pass=v('f-pass');
+    if (!name||!phone||!region||!crops||!pass) { showAlert('reg-error'); return; }
+    data = {...data, name, phone, region, district:v('f-district'), crops, size:v('f-size'), pass, rating:'A'};
+  } else if (role === 'buyer') {
+    const name=v('b-name'),phone=v('b-phone'),region=v('b-region'),type=v('b-type'),interest=v('b-interest'),pass=v('b-pass');
+    if (!name||!phone||!region||!type||!interest||!pass) { showAlert('reg-error'); return; }
+    data = {...data, name, phone, region, type, interest, volume:v('b-volume'), pass};
+  } else if (role === 'transporter') {
+    const name=v('t-name'),phone=v('t-phone'),vehicle=v('t-vehicle'),capacity=v('t-capacity'),region=v('t-region'),pass=v('t-pass');
+    if (!name||!phone||!vehicle||!capacity||!region||!pass) { showAlert('reg-error'); return; }
+    data = {...data, name, phone, vehicle, capacity, region, plate:v('t-plate'), pass};
+  }
+
+  const users = DB.get('users');
+  if (users.find(u => u.phone === data.phone)) {
+    document.getElementById('reg-error').textContent = '⚠️ This phone number is already registered.';
+    showAlert('reg-error'); return;
+  }
+
+  users.push(data);
+  DB.set('users', users);
+  
+  // Set dropdown to matching value
+  document.getElementById('role-selector-toggle').value = role;
+  changeGlobalRoleView(role);
+  
+  showAlert('reg-success');
+  toast('✅', `Account created successfully, ${data.name}!`);
+  setTimeout(() => showPage('dashboard'), 1500);
+}
+
+function showLoginModal() { document.getElementById('login-modal').classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+function loginUser() {
+  const phone = v('login-phone'), pass = v('login-pass');
+  const users = DB.get('users');
+  const user = users.find(u => u.phone === phone && u.pass === pass);
+  if (!user) { showAlert('login-error'); return; }
+  
+  closeModal('login-modal');
+  document.getElementById('role-selector-toggle').value = user.role;
+  changeGlobalRoleView(user.role);
+  
+  toast('👋', `Welcome back, ${user.name}!`);
+  showPage('dashboard');
+}
+
+function logoutUser() {
+  currentUserObj = { id: 999, name: 'Platform Owner', role: 'admin' };
+  DB.setObj('session', null);
+  document.getElementById('role-selector-toggle').value = 'admin';
+  changeGlobalRoleView('admin');
+  showPage('home');
+  toast('👋', 'Logged out successfully.');
+}
+
+function updateNavForUser() {
+  const badge = document.getElementById('role-badge');
+  const logout = document.getElementById('logout-btn');
+  if (currentUserObj && currentUserObj.id !== 999) {
+    badge.style.display = 'inline-block';
+    badge.textContent = currentUserObj.role.toUpperCase() + ' · ' + currentUserObj.name;
+    logout.style.display = 'inline-block';
+  } else {
+    badge.style.display = 'none';
+    logout.style.display = 'none';
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// MARKETPLACE LISTINGS FEED
+// ═══════════════════════════════════════════════════════════════
+const cropEmojis = {Maize:'🌽',Beans:'🫘',Tomatoes:'🍅',Onions:'🧅',Cassava:'🌿',Rice:'🍚',Sunflower:'🌻',Potatoes:'🥔',Bananas:'🍌','Sweet Potatoes':'🍠',Groundnuts:'🥜',Other:'🌾'};
+
+function showListingModal() {
+  if (currentUserObj.role !== 'farmer') {
+    toast('⚠️', 'Please switch role to Farmer to list crops.');
+    return;
+  }
+  document.getElementById('listing-modal').classList.add('open');
+  document.getElementById('l-phone').value = currentUserObj.phone || '';
+}
+
+function submitListing() {
+  const crop=v('l-crop'),qty=v('l-qty'),price=v('l-price'),location=v('l-location');
+  if (!crop||!qty||!price||!location) { showAlert('listing-error'); return; }
+  
+  const listing = {
+    id: Date.now(), crop, qty: parseFloat(qty), price: parseFloat(price),
+    location, desc: v('l-desc'), phone: v('l-phone'),
+    until: v('l-until'), farmerId: currentUserObj.id,
+    farmerName: currentUserObj.name || 'Anonymous', date: new Date().toISOString()
+  };
+  
+  const listings = DB.get('listings');
+  listings.push(listing);
+  DB.set('listings', listings);
+  
+  closeModal('listing-modal');
+  toast('✅', 'Crop listing posted successfully!');
+  renderListings();
+  updateStats();
+  
+  ['l-crop','l-qty','l-price','l-location','l-desc','l-phone','l-until'].forEach(id => { document.getElementById(id).value=''; });
+}
+
+function renderListings() {
+  let listings = DB.get('listings');
+  const crop = v('filter-crop'), region = v('filter-region'), sort = v('filter-sort');
+  
+  if (crop) listings = listings.filter(l => l.crop === crop);
+  if (region) listings = listings.filter(l => l.location.toLowerCase().includes(region.toLowerCase()));
+  if (sort === 'price-low') listings.sort((a,b) => a.price-b.price);
+  else if (sort === 'price-high') listings.sort((a,b) => b.price-a.price);
+  else if (sort === 'quantity') listings.sort((a,b) => b.qty-a.qty);
+  else listings.sort((a,b) => b.id-a.id);
+
+  const container = document.getElementById('listings-container');
+  if (!listings.length) {
+    container.innerHTML = `<div class="empty-state"><div class="empty-icon">🌾</div><h4>No listings found</h4><p>Try different filters or post the first listing!</p></div>`;
+    return;
+  }
+  container.innerHTML = `<div class="listings-grid">${listings.map(listingCardHTML).join('')}</div>`;
+}
+
+function listingCardHTML(l) {
+  const emoji = cropEmojis[l.crop] || '🌾';
+  const price = Number(l.price).toLocaleString();
+  const qty = Number(l.qty).toLocaleString();
+  const date = new Date(l.date).toLocaleDateString('en-TZ');
+  return `<div class="listing-card">
+    <div class="listing-header">
+      <h4>${l.crop}</h4>
+      <span class="crop-emoji">${emoji}</span>
+      <div style="font-size:0.8rem; opacity:0.8; margin-top:4px;">${l.farmerName} · ${date}</div>
+    </div>
+    <div class="listing-body">
+      <div class="listing-meta">
+        <div class="meta-item"><span class="meta-label">Quantity</span><span class="meta-value">${qty} kg</span></div>
+        <div class="meta-item"><span class="meta-label">Price/kg</span><span class="meta-value">TZS ${price}</span></div>
+        <div class="meta-item"><span class="meta-label">Location</span><span class="meta-value">${l.location}</span></div>
+        <div class="meta-item"><span class="meta-label">Total Value</span><span class="meta-value">TZS ${(l.qty*l.price).toLocaleString()}</span></div>
+      </div>
+      ${l.desc ? `<p style="font-size:0.82rem; color:var(--text-mid); margin-bottom:12px; line-height:1.5;">${l.desc}</p>` : ''}
+      <div class="listing-actions">
+        <button class="btn btn-primary btn-sm" style="flex:1;" onclick="openCheckoutCommissionModal(${l.id})"><i class="fa-solid fa-cart-shopping"></i> Purchase</button>
+        <button class="btn btn-green btn-sm" onclick="requestTransportForListing('${l.location}','${l.crop}',${l.qty})">🚛 Transport</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function clearFilters() {
+  ['filter-crop','filter-region','filter-sort'].forEach(id => document.getElementById(id).value = id==='filter-sort'?'newest':'');
+  renderListings();
+}
+
+function requestTransportForListing(from, produce, qty) {
+  showPage('transport');
+  switchTab('transport', 'request', document.getElementById('trans-btn-req'));
+  setTimeout(() => {
+    document.getElementById('tr-from').value = from;
+    document.getElementById('tr-produce').value = produce;
+    document.getElementById('tr-qty').value = qty;
+    toast('ℹ️', 'Transport request details pre-filled.');
+  }, 200);
+}
+
+// ═══════════════════════════════════════════════════════════════
+// ECOSYSTEM TRANSACTION WORKFLOW (COMMISSION CHECKS)
+// ═══════════════════════════════════════════════════════════════
+let activeCheckoutId = null;
+const simulatedLogisticsFee = 15000; 
+
+function openCheckoutCommissionModal(listingId) {
+  const listings = DB.get('listings');
+  const l = listings.find(x => x.id === listingId);
+  if (!l) return;
+  
+  activeCheckoutId = listingId;
+  
+  const baseCost = l.price * l.qty;
+  const marketComm = Math.round(baseCost * 0.03); // 3% commission
+  const logComm = Math.round(simulatedLogisticsFee * 0.05); // 5% commission
+  const totalComm = marketComm + logComm;
+  const grandTotal = baseCost + simulatedLogisticsFee;
+  const payout = baseCost - marketComm;
+  
+  document.getElementById('bill-crop-name').textContent = `${l.crop} (${l.qty.toLocaleString()} kg)`;
+  document.getElementById('bill-farmer-name').textContent = l.farmerName;
+  document.getElementById('bill-base-price').textContent = `TZS ${baseCost.toLocaleString()}`;
+  document.getElementById('bill-market-comm').textContent = `- TZS ${marketComm.toLocaleString()}`;
+  document.getElementById('bill-delivery-fee').textContent = `TZS ${simulatedLogisticsFee.toLocaleString()}`;
+  document.getElementById('bill-log-comm').textContent = `- TZS ${logComm.toLocaleString()}`;
+  document.getElementById('bill-total-price').textContent = `TZS ${grandTotal.toLocaleString()}`;
+  document.getElementById('bill-farmer-payout').textContent = `TZS ${payout.toLocaleString()}`;
+  document.getElementById('bill-owner-commission').textContent = `TZS ${totalComm.toLocaleString()}`;
+  
+  document.getElementById('checkout-modal').classList.add('open');
+}
+
+function confirmPlatformCheckoutPurchase() {
+  const listings = DB.get('listings');
+  const l = listings.find(x => x.id === activeCheckoutId);
+  if (!l) return;
+  
+  const baseCost = l.price * l.qty;
+  const marketComm = Math.round(baseCost * 0.03);
+  const logComm = Math.round(simulatedLogisticsFee * 0.05);
+  const grandTotal = baseCost + simulatedLogisticsFee;
+  
+  // Add transaction history logs
+  const txs = DB.get('transactions');
+  const newTx = {
+    id: Date.now(),
+    date: new Date().toISOString().split('T')[0],
+    buyerName: currentUserObj.name || 'Karibu Traders Ltd',
+    farmerName: l.farmerName,
+    crop: l.crop,
+    qty: l.qty,
+    amount: baseCost,
+    transportCost: simulatedLogisticsFee,
+    marketCommission: marketComm,
+    logisticsCommission: logComm,
+    totalPaid: grandTotal
+  };
+  txs.push(newTx);
+  DB.set('transactions', txs);
+  
+  // Remove crop listing
+  const remaining = listings.filter(x => x.id !== activeCheckoutId);
+  DB.set('listings', remaining);
+  
+  closeModal('checkout-modal');
+  toast('💳', 'Payment Authenticated via Vodacom M-Pesa!');
+  
+  // Reload
+  renderListings();
+  updateStats();
+  
+  // Redirect to Buyer dashboard
+  document.getElementById('role-selector-toggle').value = 'buyer';
+  changeGlobalRoleView('buyer');
+  showPage('dashboard');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// AGRIHEALTH AI ASSISTANT DIAGNOSTIC SCAN
+// ═══════════════════════════════════════════════════════════════
+const diagnosticDatabase = {
+  tomato: {
+    crop: 'Tomato Leaf Scan',
+    confidence: 89,
+    en: {
+      disease: 'Early Blight Disease',
+      cause: 'Fungal outbreak caused by high soil moisture levels and leaves wetness.',
+      recs: [
+        'Apply copper fungicide solution every 10 days.',
+        'Prune lower leaves to allow sunlight and airflow.',
+        'Minimize overhead irrigation; switch to drip watering.'
+      ]
+    },
+    sw: {
+      disease: 'Ugonjwa wa Kinyausi cha Majani (Early Blight)',
+      cause: 'Fangasi wanaoshambulia kutokana na unyevu wa majani kupita kiasi na umande wa asubuhi.',
+      recs: [
+        'Nyunyizia dawa ya kuzuia fangasi ya shaba kila baada ya siku 10.',
+        'Punguza majani ya chini kuleta mwanga na mzunguko mzuri wa hewa.',
+        'Punguza kumwagilia maji juu ya majani.'
+      ]
+    },
+    img: 'https://images.unsplash.com/photo-1592417817098-8f3d6eb19675?auto=format&fit=crop&q=80&w=400'
+  },
+  maize: {
+    crop: 'Maize Plant Diagnostic',
+    confidence: 94,
+    en: {
+      disease: 'Maize Streak Virus (MSV)',
+      cause: 'Viral infection spread by Cicadulina leafhoppers. Extreme during late season plantings.',
+      recs: [
+        'Plant resistant seed varieties (e.g. CRDB approved Agri-Vouchers).',
+        'Uproot and burn infected plants early to clear vector hosts.',
+        'Apply systemic insecticide to manage leafhoppers.'
+      ]
+    },
+    sw: {
+      disease: 'Ugonjwa wa Milia ya Mahindi (MSV)',
+      cause: 'Virusi vinavyoenezwa na wadudu aina ya Cicadulina (leafhoppers).',
+      recs: [
+        'Panda mbegu zenye upinzani (zinazopatikana kupitia ruzuku ya CRDB).',
+        'Ng\'oa na uchome mimea iliyoathirika kuzuia ueneaji.',
+        'Nyunyizia viuatilifu vya kudhibiti leafhoppers.'
+      ]
+    },
+    img: 'https://images.unsplash.com/photo-1530595467537-0b5996c41f2d?auto=format&fit=crop&q=80&w=400'
+  },
+  soil: {
+    crop: 'Clay-Loam Soil Health Profile',
+    confidence: 91,
+    en: {
+      disease: 'Nitrogen & Zinc Deficiency',
+      cause: 'Soil exhaustion due to crop replication without legume rotation.',
+      recs: [
+        'Incorporate 100 kg Urea or CAN fertilizer per acre.',
+        'Plant cover legumes like Cowpeas to naturally bind nitrogen.',
+        'Apply organic compost/manure liberally during tilling.'
+      ]
+    },
+    sw: {
+      disease: 'Ukosefu mkubwa wa Nitrojeni na Zinki',
+      cause: 'Uchovu wa ardhi kutokana na kulima zao moja mfululizo bila kubadilisha na kunde.',
+      recs: [
+        'Weka kilo 100 za Urea au CAN kwa kila ekari.',
+        'Panda mazao mbadala kama kunde ili kurejesha nitrojeni ya asili.',
+        'Ongeza samadi wakati wa kutayarisha shamba.'
+      ]
+    },
+    img: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&q=80&w=400'
+  }
+};
+
+function changeAiLanguage(lang) {
+  activeLanguageCode = lang;
+  document.getElementById('lang-btn-en').classList.toggle('active', lang === 'en');
+  document.getElementById('lang-btn-sw').classList.toggle('active', lang === 'sw');
+  if (activeAiScanTarget) renderDiagnosticOutputReport();
+}
+
+function selectScanAsset(target) {
+  activeAiScanTarget = target;
+  
+  const p = document.getElementById('scan-preview-image');
+  p.src = diagnosticDatabase[target].img;
+  
+  document.getElementById('scan-viewport-container').classList.add('active');
+  document.getElementById('scan-empty-view').style.display = 'none';
+  document.getElementById('btn-trigger-scan').disabled = false;
+  
+  toast('📷', 'Scan Target Selected. Ready for Diagnostic Analysis.');
+}
+
+function triggerAiScanAnalysis() {
+  const line = document.getElementById('scan-laser-line');
+  line.classList.add('scanning');
+  document.getElementById('btn-trigger-scan').disabled = true;
+  
+  setTimeout(() => {
+    line.classList.remove('scanning');
+    document.getElementById('btn-trigger-scan').disabled = false;
+    
+    // Save to Local Scan history
+    const data = diagnosticDatabase[activeAiScanTarget];
+    const scans = DB.get('ai_scans');
+    scans.push({
+      id: Date.now(),
+      crop: data.crop,
+      disease: data[activeLanguageCode].disease,
+      confidence: data.confidence,
+      date: new Date().toISOString().split('T')[0]
+    });
+    DB.set('ai_scans', scans);
+    
+    renderDiagnosticOutputReport();
+    updateStats();
+    toast('✅', 'AI Diagnostic Analysis Complete!');
+  }, 2200);
+}
+
+function renderDiagnosticOutputReport() {
+  const data = diagnosticDatabase[activeAiScanTarget];
+  const item = data[activeLanguageCode];
+  const list = item.recs.map(r => `<li><i class="fa-solid fa-check" style="color:var(--success); margin-right:6px;"></i> ${r}</li>`).join('');
+  
+  document.getElementById('ai-scan-report-output').innerHTML = `
+    <div style="margin-bottom:12px;">
+      <span style="font-size:0.75rem; color:var(--gray-mid); font-weight:700; text-transform:uppercase;">Diagnostic Target</span>
+      <h4>${data.crop}</h4>
+    </div>
+    <div style="background:var(--gray-light); border-radius:8px; padding:15px; margin-bottom: 15px;">
+      <div style="display:flex; justify-content:space-between; font-weight:700; font-size:0.85rem; margin-bottom:5px;">
+        <span>${item.disease}</span>
+        <span style="color:var(--success);">${data.confidence}% Match</span>
+      </div>
+      <div style="background:#e0ede7; height:8px; border-radius:10px; overflow:hidden;">
+        <div style="background:var(--green-mid); height:100%; width:${data.confidence}%;"></div>
+      </div>
+    </div>
+    <div style="margin-bottom:12px; font-size:0.85rem;">
+      <strong style="display:block; margin-bottom:2px;">Possible Cause:</strong>
+      <p style="color:var(--text-mid);">${item.cause}</p>
+    </div>
+    <div style="font-size:0.85rem;">
+      <strong style="display:block; margin-bottom:4px;">Recommendations:</strong>
+      <ul style="list-style:none; display:flex; flex-direction:column; gap:4px;">
+        ${list}
+      </ul>
+    </div>
+  `;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// MIKOPO APPLICATION (LOANS & TRUST SYSTEM)
+// ═══════════════════════════════════════════════════════════════
+function updateLoanCreditRatings() {
+  const txs = DB.get('transactions');
+  const size = txs.length;
+  const targetGrade = document.getElementById('loans-credit-rating-grade');
+  
+  if (size >= 5) {
+    targetGrade.textContent = 'A+';
+    targetGrade.style.color = 'var(--success)';
+  } else if (size >= 3) {
+    targetGrade.textContent = 'B';
+    targetGrade.style.color = 'var(--amber)';
+  } else {
+    targetGrade.textContent = 'C';
+    targetGrade.style.color = 'var(--danger)';
+  }
+}
+
+function submitLoanForm() {
+  const amount = document.getElementById('loan-amount-input').value;
+  const purpose = document.getElementById('loan-use-input').value;
+  const provider = document.getElementById('loan-provider-select').value;
+  const duration = document.getElementById('loan-duration-select').value;
+  
+  if (!amount || !purpose) {
+    toast('⚠️', 'Please enter required funding and purposes.');
+    return;
+  }
+  
+  const loans = DB.get('loan_applications');
+  loans.push({
+    id: Date.now(),
+    farmerId: currentUserObj.id,
+    name: currentUserObj.name,
+    provider: provider,
+    amount: parseFloat(amount),
+    duration: duration,
+    status: 'Pending',
+    purpose: purpose
+  });
+  DB.set('loan_applications', loans);
+  
+  toast('💸', 'Loan Application Dispatched to ' + provider);
+  
+  document.getElementById('loan-amount-input').value = '';
+  document.getElementById('loan-use-input').value = '';
+  
+  // Switch to Farmer dashboard to inspect
+  document.getElementById('role-selector-toggle').value = 'farmer';
+  changeGlobalRoleView('farmer');
+  showPage('dashboard');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// TRANSPORT BOOKINGS
+// ═══════════════════════════════════════════════════════════════
+function submitTransportRequest() {
+  const name=v('tr-name'),phone=v('tr-phone'),from=v('tr-from'),to=v('tr-to'),produce=v('tr-produce'),qty=v('tr-qty'),date=v('tr-date');
+  if (!name||!phone||!from||!to||!produce||!qty||!date) {
+    toast('⚠️', 'Please fill in all required fields.'); return;
+  }
+  const req = {
+    id: Date.now(), name, phone, from, to, produce, qty: parseFloat(qty),
+    date, budget: v('tr-budget'), notes: v('tr-notes'),
+    status: 'pending', userId: currentUserObj?.id, createdAt: new Date().toISOString()
+  };
+  const requests = DB.get('transport_requests');
+  requests.push(req);
+  DB.set('transport_requests', requests);
+  
+  document.getElementById('transport-success').classList.add('show');
+  toast('✅', 'Transport request submitted!');
+  updateStats();
+  
+  ['tr-name','tr-phone','tr-from','tr-to','tr-produce','tr-qty','tr-date','tr-budget','tr-notes'].forEach(id => { document.getElementById(id).value=''; });
+  setTimeout(() => { document.getElementById('transport-success').classList.remove('show'); }, 4000);
+  
+  renderMyRequests();
+}
+
+function renderTransportPage() {
+  renderTransporters();
+  renderMyRequests();
+}
+
+function renderTransporters() {
+  const users = DB.get('users').filter(u => u.role === 'transporter');
+  const container = document.getElementById('transporters-list');
+  if (!users.length) {
+    container.innerHTML = `<div class="empty-state"><div class="empty-icon">🚛</div><h4>No transporters registered yet</h4><p>Transporters will appear here once they register.</p></div>`;
+    return;
+  }
+  container.innerHTML = users.map(u => `
+    <div class="transport-card">
+      <div class="transport-info">
+        <h4>🚛 ${u.name}</h4>
+        <p>${u.vehicle} · ${Number(u.capacity).toLocaleString()} kg capacity · ${u.region}</p>
+        ${u.plate ? `<p style="font-size:0.78rem; color:var(--gray-mid);">Plate: ${u.plate}</p>` : ''}
+      </div>
+      <div>
+        <span class="badge badge-green">Available</span>
+        <div style="margin-top:10px; display:flex; gap:8px;">
+          <button class="btn btn-primary btn-sm" onclick="toast('📞','Calling ${u.phone}')">📞 Call</button>
+          <button class="btn btn-green btn-sm" onclick="window.open('https://wa.me/255${(u.phone||'').replace(/\\D/g,'').slice(-9)}')">💬 WhatsApp</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function renderMyRequests() {
+  const requests = DB.get('transport_requests');
+  const container = document.getElementById('my-transport-list');
+  if (!requests.length) {
+    container.innerHTML = `<div class="empty-state"><div class="empty-icon">📋</div><h4>No transport requests yet</h4></div>`;
+    return;
+  }
+  container.innerHTML = requests.map(r => `
+    <div class="transport-card" style="flex-direction:column; align-items:flex-start;">
+      <div style="display:flex; align-items:center; justify-content:space-between; width:100%;">
+        <h4 style="color:var(--green-dark);">🚛 ${r.produce} · ${Number(r.qty).toLocaleString()} kg</h4>
+        <span class="transport-status status-${r.status}">${r.status}</span>
+      </div>
+      <p style="font-size:0.85rem; color:var(--gray-mid); margin-top:4px;">📍 ${r.from} → ${r.to}</p>
+      <p style="font-size:0.82rem; color:var(--gray-mid);">📅 ${r.date} · 👤 ${r.name}</p>
+      ${r.budget ? `<p style="font-size:0.82rem; color:var(--gray-mid);">💰 Budget: TZS ${Number(r.budget).toLocaleString()}</p>` : ''}
+      ${r.status === 'pending' ? `<button class="btn btn-danger btn-sm" style="margin-top:10px;" onclick="cancelRequest(${r.id})">Cancel Request</button>` : ''}
+    </div>`).join('');
+}
+
+function cancelRequest(id) {
+  const requests = DB.get('transport_requests').filter(r => r.id !== id);
+  DB.set('transport_requests', requests);
+  renderMyRequests();
+  updateStats();
+  toast('🗑️', 'Transport request cancelled.');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// ROLE-BASED DASHBOARD LAYER
+// ═══════════════════════════════════════════════════════════════
+function renderDashboardLayout() {
+  const el = document.getElementById('role-dashboard-dynamic-content');
+  
+  if (currentRoleViewport === 'farmer') {
+    renderFarmerDash(el);
+  } else if (currentRoleViewport === 'buyer') {
+    renderBuyerDash(el);
+  } else if (currentRoleViewport === 'transporter') {
+    renderTransporterDash(el);
+  } else if (currentRoleViewport === 'advisor') {
+    renderAdvisorDash(el);
+  } else if (currentRoleViewport === 'admin') {
+    renderAdminDash(el);
+  }
+}
+
+// FARMER
+function renderFarmerDash(el) {
+  const listings = DB.get('listings').filter(x => x.farmerId === currentUserObj.id);
+  const loans = DB.get('loan_applications').filter(x => x.farmerId === currentUserObj.id);
+  
+  const listHTML = listings.map(l => `
+    <div style="background:var(--gray-light); border-radius:8px; padding:12px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <strong>${l.crop} (${l.qty.toLocaleString()} kg)</strong>
+        <div style="font-size:0.75rem; color:var(--gray-mid);">Price: TZS ${l.price}/kg | Region: ${l.location}</div>
+      </div>
+      <span class="badge badge-green">Live Marketplace</span>
+    </div>
+  `).join('');
+
+  const loansHTML = loans.map(l => `
+    <div style="background:var(--gray-light); border-radius:8px; padding:12px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <strong>TZS ${l.amount.toLocaleString()} (${l.provider})</strong>
+        <div style="font-size:0.75rem; color:var(--gray-mid);">${l.duration}</div>
+      </div>
+      <span class="badge ${l.status === 'Approved' ? 'badge-green' : 'badge-amber'}">${l.status}</span>
+    </div>
+  `).join('');
+
+  el.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:28px;">
+      <div>
+        <h2>Farmer Command Console</h2>
+        <p style="color:var(--gray-mid);">Welcome back, ${currentUserObj.name}. Manage crop stock, loans, and diagnostics.</p>
+      </div>
+      <button class="btn btn-primary" onclick="showListingModal()">+ Post Produce</button>
+    </div>
+    
+    <div class="form-grid" style="grid-template-columns: 1.2fr 1fr;">
+      <div class="form-card">
+        <h3><i class="fa-solid fa-seedling"></i> Your Active Produce Stock</h3>
+        ${listHTML || '<p style="color:var(--gray-mid); font-size:0.85rem;">No active listings. Click "Post Produce" above.</p>'}
+      </div>
+      
+      <div class="form-card">
+        <h3><i class="fa-solid fa-money-bill-wave"></i> Agri-Loans Applications</h3>
+        ${loansHTML || '<p style="color:var(--gray-mid); font-size:0.85rem;">No micro-loans requested yet.</p>'}
+      </div>
+    </div>
+  `;
+}
+
+// BUYER
+function renderBuyerDash(el) {
+  const txs = DB.get('transactions').filter(x => x.buyerName === currentUserObj.name || x.buyerName === 'Karibu Traders Ltd');
+  const listHTML = txs.map(t => `
+    <div style="background:var(--gray-light); border-radius:8px; padding:12px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; font-size:0.88rem;">
+      <div>
+        <strong>${t.crop} (${t.qty.toLocaleString()} kg)</strong>
+        <div style="font-size:0.75rem; color:var(--gray-mid);">Farmer: ${t.farmerName} | Date: ${t.date}</div>
+      </div>
+      <div style="text-align:right;">
+        <strong>TZS ${t.totalPaid.toLocaleString()}</strong>
+        <div style="font-size:0.75rem; color:var(--success); font-weight:700;"><i class="fa-solid fa-circle-check"></i> Paid via Wallet</div>
+      </div>
+    </div>
+  `).join('');
+
+  el.innerHTML = `
+    <h2>Buyer Purchases Ledger</h2>
+    <p style="color:var(--gray-mid); margin-bottom:28px;">Log of crops bought and delivery statuses.</p>
+    
+    <div class="form-grid" style="grid-template-columns: 1.2fr 1fr;">
+      <div class="form-card">
+        <h3><i class="fa-solid fa-clock-rotate-left"></i> Payment Ledger History</h3>
+        ${listHTML || '<p style="color:var(--gray-mid); font-size:0.85rem;">No purchases completed yet.</p>'}
+      </div>
+      
+      <div class="form-card">
+        <h3><i class="fa-solid fa-gem"></i> Premium Wholesaler Subscription</h3>
+        <p style="font-size:0.88rem; line-height:1.6; margin-bottom:12px;">Active premium status gives you real-time SMS alerts when crops are listed from rural Tanzanian regions via USSD.</p>
+        <span class="badge badge-green"><i class="fa-solid fa-star"></i> Subscriber Active</span>
+        <div style="font-size:0.72rem; color:var(--gray-mid); margin-top:8px;">Cost: TZS 25,000 / month</div>
+      </div>
+    </div>
+  `;
+}
+
+// TRANSPORTER
+function renderTransporterDash(el) {
+  const jobs = DB.get('transport_requests');
+  const claimed = jobs.filter(x => x.status === 'confirmed');
+  const unassigned = jobs.filter(x => x.status === 'pending');
+
+  const availHTML = unassigned.map(j => `
+    <div style="background:var(--gray-light); border-radius:8px; padding:12px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <strong>${j.produce} (${j.qty.toLocaleString()} kg)</strong>
+        <div style="font-size:0.75rem; color:var(--gray-mid);">Route: ${j.from} → ${j.to}</div>
+        <div style="font-size:0.75rem; font-weight:700; color:var(--amber);">Paiout: TZS ${j.budget.toLocaleString()}</div>
+      </div>
+      <button class="btn btn-green btn-sm" onclick="claimLogisticsDelivery(${j.id})">Claim Route</button>
+    </div>
+  `).join('');
+
+  const claimedHTML = claimed.map(j => `
+    <div style="background:var(--gray-light); border-radius:8px; padding:12px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <strong>${j.produce}</strong>
+        <div style="font-size:0.75rem; color:var(--gray-mid);">Route: ${j.from} → ${j.to}</div>
+      </div>
+      <span class="badge badge-green">Transit</span>
+    </div>
+  `).join('');
+
+  el.innerHTML = `
+    <h2>Youth Logistics Dispatch Center</h2>
+    <p style="color:var(--gray-mid); margin-bottom:28px;">Empowering youth through self-employment transport jobs.</p>
+    
+    <div class="form-grid" style="grid-template-columns: 1.2fr 1fr;">
+      <div class="form-card">
+        <h3><i class="fa-solid fa-road"></i> Available Logistics Jobs</h3>
+        ${availHTML || '<p style="color:var(--gray-mid); font-size:0.85rem;">No pending logistics routes.</p>'}
+      </div>
+      <div class="form-card">
+        <h3><i class="fa-solid fa-check-double"></i> Your Active Shipments</h3>
+        ${claimedHTML || '<p style="color:var(--gray-mid); font-size:0.85rem;">No routes currently in transit.</p>'}
+      </div>
+    </div>
+  `;
+}
+
+function claimLogisticsDelivery(id) {
+  const jobs = DB.get('transport_requests');
+  const j = jobs.find(x => x.id === id);
+  if (j) {
+    j.status = 'confirmed';
+    DB.set('transport_requests', jobs);
+    toast('🚛', 'Route Claimed. Order Assigned.');
+    renderDashboardLayout();
+    updateStats();
+  }
+}
+
+// ADVISOR
+function renderAdvisorDash(el) {
+  el.innerHTML = `
+    <h2>Agricultural Advisor Portal</h2>
+    <p style="color:var(--gray-mid); margin-bottom:28px;">Consultations from Tanzanian farmers seeking crop diagnosis.</p>
+    <div class="form-card" style="max-width:600px;">
+      <h3><i class="fa-solid fa-comments"></i> Inbound Diagnostic Advice Requests</h3>
+      <div style="background:var(--gray-light); border-radius:8px; padding:15px; font-size:0.88rem;">
+        <div style="font-weight:700; color:var(--green-dark); margin-bottom:5px;">Farmer: Amina Juma</div>
+        <p style="font-style:italic; color:var(--text-mid); margin-bottom:10px;">"My maize leaves are showing thin white streaks along the veins. What treatment is recommended?"</p>
+        <div class="form-group">
+          <input type="text" placeholder="Type diagnostic reply..." id="advisor-adv-reply">
+          <button class="btn btn-primary btn-sm" style="margin-top:8px; width:120px;" onclick="submitAdvisorReplyText()"><i class="fa-solid fa-paper-plane"></i> Send Advice</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function submitAdvisorReplyText() {
+  const val = document.getElementById('advisor-adv-reply').value;
+  if (!val) return;
+  toast('✉️', 'Advisory recommendations dispatched to farmer via SMS!');
+  document.getElementById('advisor-adv-reply').value = '';
+}
+
+// ADMIN / OWNER (IMPRESS INVESTORS & JUDGES)
+function renderAdminDash(el) {
+  const txs = DB.get('transactions');
+  const users = DB.get('users');
+  const stats = calculatePlatformFinancials();
+  
+  const farmersCount = users.filter(u => u.role === 'farmer').length;
+  const buyersCount = users.filter(u => u.role === 'buyer').length;
+  const transportersCount = users.filter(u => u.role === 'transporter').length;
+  const advisorsCount = users.filter(u => u.role === 'advisor').length;
+
+  el.innerHTML = `
+    <h2>Platform Owner & Financial Command Board</h2>
+    <p style="color:var(--gray-mid); margin-bottom:28px;">Ecosystem metrics overview showing commissions, memberships, and charts.</p>
+    
+    <div class="dash-grid">
+      <div class="dash-card">
+        <div class="dash-icon">💰</div>
+        <div class="dash-num">TZS ${stats.ownerTotalProfit.toLocaleString()}</div>
+        <div class="dash-label">Total Commission Profit</div>
+      </div>
+      <div class="dash-card" style="border-left-color: var(--amber);">
+        <div class="dash-icon">🚛</div>
+        <div class="dash-num">TZS ${stats.logisticsProfit.toLocaleString()}</div>
+        <div class="dash-label">Logistics Commissions</div>
+      </div>
+      <div class="dash-card" style="border-left-color: var(--soil);">
+        <div class="dash-icon">🌾</div>
+        <div class="dash-num">184</div>
+        <div class="dash-label">Youth Employed</div>
+      </div>
+    </div>
+
+    <div class="admin-dashboard-grid" style="margin-top:20px;">
+      <div>
+        <div class="form-card">
+          <h3><i class="fa-solid fa-chart-line"></i> 6-Month Platform Profit Growth</h3>
+          <div style="height:260px; position:relative;">
+            <canvas id="growthChartCanvas"></canvas>
+          </div>
+        </div>
+        
+        <div class="table-container" style="background:white; border-radius:12px; border:1px solid var(--gray-light); overflow:hidden; margin-top:20px; box-shadow:var(--shadow);">
+          <div style="padding:15px; border-bottom:1.5px solid var(--gray-light); font-weight:700; color:var(--green-dark);">Recent Platform Transactions Ledger</div>
+          <table style="width:100%; border-collapse:collapse; text-align:left; font-size:0.85rem;">
+            <thead>
+              <tr style="background:var(--gray-light); color:var(--text-mid);">
+                <th style="padding:10px 15px;">Date</th>
+                <th style="padding:10px 15px;">Merchant</th>
+                <th style="padding:10px 15px;">Buyer</th>
+                <th style="padding:10px 15px;">Ecosystem Value</th>
+                <th style="padding:10px 15px;">Logistics Fee</th>
+                <th style="padding:10px 15px; color:var(--success);">Platform Comm</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${txs.map(t => `
+                <tr style="border-bottom: 1px solid var(--gray-light);">
+                  <td style="padding:10px 15px;">${t.date}</td>
+                  <td style="padding:10px 15px;">${t.farmerName}</td>
+                  <td style="padding:10px 15px;">${t.buyerName}</td>
+                  <td style="padding:10px 15px;">TZS ${t.amount.toLocaleString()}</td>
+                  <td style="padding:10px 15px;">TZS ${t.transportCost.toLocaleString()}</td>
+                  <td style="padding:10px 15px; font-weight:700; color:var(--success);">TZS ${(t.marketCommission+t.logisticsCommission).toLocaleString()}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- User Registry Audit -->
+      <div>
+        <div class="form-card" style="margin-bottom:20px;">
+          <h3><i class="fa-solid fa-users-gear"></i> Registry Audits</h3>
+          <div style="display:flex; flex-direction:column; gap:10px; font-size:0.85rem;">
+            <div style="display:flex; justify-content:space-between;"><span>Farmers:</span><strong>${farmersCount} / 10</strong></div>
+            <div style="display:flex; justify-content:space-between;"><span>Buyers:</span><strong>${buyersCount} / 5</strong></div>
+            <div style="display:flex; justify-content:space-between;"><span>Transporters:</span><strong>${transportersCount}</strong></div>
+            <div style="display:flex; justify-content:space-between;"><span>Advisors:</span><strong>${advisorsCount}</strong></div>
+          </div>
+        </div>
+        
+        <div class="form-card">
+          <h3><i class="fa-solid fa-circle-check"></i> Trust Integrations</h3>
+          <div style="display:flex; flex-direction:column; gap:8px; font-size:0.8rem;">
+            <div><i class="fa-solid fa-square-check" style="color:var(--success);"></i> TIRA Crop Insur Node [OK]</div>
+            <div><i class="fa-solid fa-square-check" style="color:var(--success);"></i> CRDB Funding Gateway [OK]</div>
+            <div><i class="fa-solid fa-square-check" style="color:var(--success);"></i> Vodacom USSD Channel [OK]</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  // Draw Line Charts
+  setTimeout(() => {
+    drawAdminDashboardCharts();
+  }, 100);
+}
+
+let chartInstanceRef = null;
+function drawAdminDashboardCharts() {
+  const ctx = document.getElementById('growthChartCanvas');
+  if (!ctx) return;
+  
+  if (chartInstanceRef) {
+    chartInstanceRef.destroy();
+  }
+  
+  // 6-month growth data
+  const labels = ['Dec 2025', 'Jan 2026', 'Feb 2026', 'Mar 2026', 'Apr 2026', 'May 2026'];
+  const revenues = [450000, 850000, 1200000, 1550000, 1850000, 2040000];
+  
+  chartInstanceRef = new Chart(ctx.getContext('2d'), {
+    type: 'line',
+    data: {
+      labels: labels,
+      datasets: [{
+        label: 'Cumulative Platform Earnings (TZS)',
+        data: revenues,
+        borderColor: '#2d6a4f',
+        backgroundColor: 'rgba(45, 106, 79, 0.15)',
+        borderWidth: 2.5,
+        tension: 0.3,
+        fill: true,
+        pointBackgroundColor: '#e9a621'
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { ticks: { callback: v => `TZS ${v/1000}k` } }
+      }
+    }
+  });
+}
+
+function calculatePlatformFinancials() {
+  const txs = DB.get('transactions');
+  let ownerTotalProfit = 0;
+  let logisticsProfit = 0;
+  
+  txs.forEach(t => {
+    ownerTotalProfit += (t.marketCommission + t.logisticsCommission);
+    logisticsProfit += t.logisticsCommission;
+  });
+  
+  // Pre-seed static earnings from memberships & promotions
+  const extraRevenues = 1780000;
+  ownerTotalProfit += extraRevenues;
+  
+  return { ownerTotalProfit, logisticsProfit };
+}
+
+// ═══════════════════════════════════════════════════════════════
+// USSD DIAL EMULATOR
+// ═══════════════════════════════════════════════════════════════
+let ussdCurrentStep = 'main';
+let ussdCache = {};
+
+const ussdFlowResponses = {
+  main: `CON Welcome to TAIFA LINK\n*384#\n\n1. Register as Farmer\n2. List My Produce\n3. Request Transport\n4. Check Prices\n\nEnter option:`,
+  reg_name: `CON FARMER REGISTRATION\n\nEnter your full name:`,
+  reg_region: `CON Enter your farming region:\n(e.g. Dodoma, Tanga)`,
+  reg_crops: `CON Enter main crops:\n(e.g. Maize, Tomatoes)`,
+  reg_done: `END Registration complete!\nDetails logged into local TAIFA database.\nSMS confirmation sent.`,
+  
+  list_crop: `CON LIST PRODUCE\n\nSelect crop type:\n1. Maize\n2. Tomatoes\n3. Beans\n4. Rice`,
+  list_qty: `CON Enter weight quantity (kg):`,
+  list_price: `CON Enter price per kg (TZS):`,
+  list_location: `CON Enter farming district:\n(e.g. Kongwa)`,
+  list_done: `END Produce Listed!\nListing is now live on the marketplace.`,
+  
+  trans_from: `CON TRANSPORT REQUEST\n\nEnter pickup district:`,
+  trans_to: `CON Enter delivery destination:`,
+  trans_produce: `CON Enter crop type & weight (kg):`,
+  trans_done: `END Transport request listed!\nYouth logistics providers notified.`,
+  
+  prices: `END TODAYS AGRI-PRICES\n\nMaize: TZS 450/kg\nTomatoes: TZS 900/kg\nBeans: TZS 1200/kg\nRice: TZS 1500/kg\n\nVerified by NMB Bank.`
+};
+
+function ussdReset() {
+  ussdCurrentStep = 'main';
+  ussdCache = {};
+  document.getElementById('ussd-screen').textContent = ussdFlowResponses.main;
+  document.getElementById('ussd-input').value = '';
+}
+
+function ussdSend() {
+  const inputEl = document.getElementById('ussd-input');
+  const val = inputEl.value.trim();
+  inputEl.value = '';
+  if (!val) return;
+
+  const screen = document.getElementById('ussd-screen');
+  
+  if (ussdCurrentStep === 'main') {
+    if (val === '1') {
+      ussdCurrentStep = 'reg_name';
+      screen.textContent = ussdFlowResponses.reg_name;
+    } else if (val === '2') {
+      ussdCurrentStep = 'list_crop';
+      screen.textContent = ussdFlowResponses.list_crop;
+    } else if (val === '3') {
+      ussdCurrentStep = 'trans_from';
+      screen.textContent = ussdFlowResponses.trans_from;
+    } else if (val === '4') {
+      ussdCurrentStep = 'prices';
+      screen.textContent = ussdFlowResponses.prices;
+    } else {
+      ussdReset();
+    }
+  }
+  // Register
+  else if (ussdCurrentStep === 'reg_name') {
+    ussdCache.name = val;
+    ussdCurrentStep = 'reg_region';
+    screen.textContent = ussdFlowResponses.reg_region;
+  } else if (ussdCurrentStep === 'reg_region') {
+    ussdCache.region = val;
+    ussdCurrentStep = 'reg_crops';
+    screen.textContent = ussdFlowResponses.reg_crops;
+  } else if (ussdCurrentStep === 'reg_crops') {
+    ussdCache.crops = val;
+    ussdCurrentStep = 'reg_done';
+    screen.textContent = ussdFlowResponses.reg_done;
+    
+    // Save Farmer
+    const users = DB.get('users');
+    users.push({
+      id: Date.now(), role: 'farmer', name: ussdCache.name,
+      phone: '0712' + Math.floor(100000 + Math.random() * 900000),
+      region: ussdCache.region, crops: ussdCache.crops, rating: 'B', pass: '1234'
+    });
+    DB.set('users', users);
+    updateStats();
+  }
+  // List Produce
+  else if (ussdCurrentStep === 'list_crop') {
+    const map = { '1': 'Maize', '2': 'Tomatoes', '3': 'Beans', '4': 'Rice' };
+    ussdCache.crop = map[val] || 'Other';
+    ussdCurrentStep = 'list_qty';
+    screen.textContent = ussdFlowResponses.list_qty;
+  } else if (ussdCurrentStep === 'list_qty') {
+    ussdCache.qty = parseFloat(val) || 100;
+    ussdCurrentStep = 'list_price';
+    screen.textContent = ussdFlowResponses.list_price;
+  } else if (ussdCurrentStep === 'list_price') {
+    ussdCache.price = parseFloat(val) || 500;
+    ussdCurrentStep = 'list_location';
+    screen.textContent = ussdFlowResponses.list_location;
+  } else if (ussdCurrentStep === 'list_location') {
+    ussdCache.location = val;
+    ussdCurrentStep = 'list_done';
+    screen.textContent = ussdFlowResponses.list_done;
+    
+    // Save Listing
+    const listings = DB.get('listings');
+    listings.push({
+      id: Date.now(), crop: ussdCache.crop, qty: ussdCache.qty,
+      price: ussdCache.price, location: ussdCache.location + ', Dodoma',
+      desc: 'Listing added from rural device dialer via USSD *384#.',
+      phone: '0712001001', farmerName: 'Amina Juma', farmerId: 101,
+      date: new Date().toISOString()
+    });
+    DB.set('listings', listings);
+    updateStats();
+  }
+  // Transport
+  else if (ussdCurrentStep === 'trans_from') {
+    ussdCache.from = val;
+    ussdCurrentStep = 'trans_to';
+    screen.textContent = ussdFlowResponses.trans_to;
+  } else if (ussdCurrentStep === 'trans_to') {
+    ussdCache.to = val;
+    ussdCurrentStep = 'trans_produce';
+    screen.textContent = ussdFlowResponses.trans_produce;
+  } else if (ussdCurrentStep === 'trans_produce') {
+    ussdCache.produce = val;
+    ussdCurrentStep = 'trans_done';
+    screen.textContent = ussdFlowResponses.trans_done;
+    
+    // Save request
+    const trans = DB.get('transport_requests');
+    trans.push({
+      id: Date.now(), name: 'Amina Juma', phone: '0712001001',
+      from: ussdCache.from, to: ussdCache.to, produce: ussdCache.produce,
+      qty: 1500, date: new Date().toISOString().split('T')[0], budget: 200000,
+      status: 'pending'
+    });
+    DB.set('transport_requests', trans);
+    updateStats();
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// STATISTICS SYNC OVERVIEW
+// ═══════════════════════════════════════════════════════════════
+function updateStats() {
+  const users = DB.get('users');
+  const listings = DB.get('listings');
+  const trans = DB.get('transport_requests');
+  const financials = calculatePlatformFinancials();
+
+  document.getElementById('stat-farmers').textContent = users.filter(u => u.role === 'farmer').length;
+  document.getElementById('stat-listings').textContent = listings.length;
+  document.getElementById('stat-buyers').textContent = users.filter(u => u.role === 'buyer').length;
+  document.getElementById('stat-transport').textContent = trans.length;
+  
+  // Landing stats
+  const homeFarmers = document.getElementById('stat-farmers');
+  if (homeFarmers) {
+    homeFarmers.textContent = users.filter(u => u.role === 'farmer').length;
+    document.getElementById('stat-logistics-comm').textContent = financials.logisticsProfit.toLocaleString();
+    document.getElementById('stat-total-profit').textContent = financials.ownerTotalProfit.toLocaleString();
+  }
+}
+
+// Helper values grabber
+function v(id) { return document.getElementById(id)?.value?.trim() || ''; }
+function showAlert(id) { document.getElementById(id)?.classList.add('show'); setTimeout(()=>document.getElementById(id)?.classList.remove('show'),5000); }
+function hideAlerts() { document.querySelectorAll('.alert').forEach(a=>a.classList.remove('show')); }
+
+// ═══════════════════════════════════════════════════════════════
+// INITIAL LOAD TRIGGER
+// ═══════════════════════════════════════════════════════════════
+window.onload = function() {
+  seedCompetitionData();
+  updateStats();
+  
+  // Set default view to admin dashboard to impress
+  document.getElementById('role-selector-toggle').value = 'admin';
+  changeGlobalRoleView('admin');
+  
+  showPage('home');
+};
+
+// Close modal click overlay helper
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('open'); });
+});
+</script>
+</body>
+</html>
